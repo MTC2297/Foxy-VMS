@@ -1,0 +1,12 @@
+/* =========================================================
+   Estilos para MedicalHistory Tab
+   ========================================================= */
+
+.medical-history-form {
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+/* Los estilos de formulario se comparten con otros componentes */
+/* Se puede agregar estilos específicos aquí si es necesario */

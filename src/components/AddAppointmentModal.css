@@ -1,0 +1,238 @@
+/* Estilos del overlay - Asegurar que cubra toda la pantalla incluyendo sidebar */
+.appointment-modal-overlay,
+.modal-overlay.appointment-modal-overlay,
+.modal-overlay:has(.appointment-modal-content),
+.modal-overlay:has(.appointment-form) {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 10000 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Desktop: padding del overlay */
+@media (min-width: 769px) {
+    .appointment-modal-overlay,
+    .modal-overlay.appointment-modal-overlay,
+    .modal-overlay:has(.appointment-modal-content),
+    .modal-overlay:has(.appointment-form) {
+        padding: 2rem !important;
+    }
+}
+
+/* Estilos base del modal - Desktop: centrado correcto */
+.appointment-modal-content,
+.modal-content.appointment-modal-content,
+.modal-content.foxy-glass.appointment-modal-content {
+    max-width: 600px !important;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10001 !important;
+    position: relative !important;
+    margin: auto !important;
+}
+
+/* Desktop: asegurar centrado vertical y horizontal */
+@media (min-width: 769px) {
+    .appointment-modal-content,
+    .modal-content.appointment-modal-content,
+    .modal-content.foxy-glass.appointment-modal-content {
+        max-height: calc(100vh - 4rem) !important;
+    }
+}
+
+.appointment-modal-content .modal-header,
+.modal-content.appointment-modal-content .modal-header,
+.modal-content.foxy-glass.appointment-modal-content .modal-header {
+    flex-shrink: 0;
+    margin-bottom: 1.5rem;
+}
+
+.appointment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    padding-right: 0.5rem;
+    margin-right: -0.5rem;
+}
+
+/* Scrollbar styling for appointment form */
+.appointment-form::-webkit-scrollbar {
+    width: 6px;
+}
+
+.appointment-form::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.appointment-form::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+[data-theme='dark'] .appointment-form::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.appointment-form::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .appointment-form::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.appointment-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.appointment-form .form-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+[data-theme='dark'] .appointment-form .form-group label {
+    color: var(--secondary-color);
+}
+
+.appointment-form .form-group input,
+.appointment-form .form-group select,
+.appointment-form .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text-color);
+    outline: none;
+    transition: var(--transition);
+    box-sizing: border-box;
+}
+
+[data-theme='dark'] .appointment-form .form-group input,
+[data-theme='dark'] .appointment-form .form-group select,
+[data-theme='dark'] .appointment-form .form-group textarea {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: var(--glass-border);
+    color: #ffffff;
+}
+
+.appointment-form .form-group input:focus,
+.appointment-form .form-group select:focus,
+.appointment-form .form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(44, 110, 145, 0.1);
+}
+
+/* Ensure date/time inputs look like Foxy controls inside the modal */
+.appointment-form input[type="date"],
+.appointment-form input[type="time"] {
+    width: 100%;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.btn-cancel,
+.btn-save {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn-cancel {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-color);
+}
+
+[data-theme='dark'] .btn-cancel {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-save {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-save:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* MÓVIL - Igual que AddProductModal */
+@media (max-width: 768px) {
+    /* Overlay con padding para separación */
+    .modal-overlay {
+        padding: 1rem !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Modal con márgenes y padding */
+    .appointment-modal-content,
+    .modal-content.appointment-modal-content,
+    .modal-content.foxy-glass.appointment-modal-content {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - 2rem) !important;
+        margin: 1rem auto !important;
+        border-radius: 12px !important;
+        padding: 1.5rem !important;
+    }
+    
+    .appointment-modal-content .modal-header,
+    .modal-content.appointment-modal-content .modal-header,
+    .modal-content.foxy-glass.appointment-modal-content .modal-header {
+        padding: 0 !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .appointment-form {
+        padding: 0 !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    .appointment-modal-content .modal-footer,
+    .modal-content.appointment-modal-content .modal-footer,
+    .modal-content.foxy-glass.appointment-modal-content .modal-footer {
+        padding: 0 !important;
+        margin-top: 1rem !important;
+        padding-top: 1rem !important;
+    }
+    
+    .appointment-form .form-row {
+        grid-template-columns: 1fr !important;
+    }
+}

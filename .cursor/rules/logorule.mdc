@@ -1,0 +1,18 @@
+---
+name: logorule
+description: Regla para el logo Foxy VMS en el proyecto foxy-app Admin
+---
+
+# Overview
+
+Siempre usar el logo oficial Foxy VMS en PDFs, cabeceras y branding de la aplicación.
+
+# Regla del logo
+
+- **Logo oficial:** Foxy VMS debe usar el archivo `FoxyLogo.png`.
+- **Dentro del proyecto foxy-app Admin:** el logo debe estar en **`public/FoxyLogo.png`** para que la app lo sirva en runtime (URL `/FoxyLogo.png`).
+- **Rutas de referencia** (origen del archivo):  
+  - `/Users/marcelo/Documents/Foxy-App/FoxyLogo.png`  
+  - o en la raíz del proyecto: `foxy-app Admin /FoxyLogo.png`  
+  Si el logo no está en `public/`, copiarlo ahí: `cp FoxyLogo.png public/FoxyLogo.png`.
+- **Uso en código:** en exportación PDF (expediente, etc.) y donde se requiera branding Foxy VMS, usar `tenant.logo_url` si existe; si no, usar `/FoxyLogo.png` (public/FoxyLogo.png).

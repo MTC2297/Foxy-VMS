@@ -1,0 +1,45 @@
+.services-chart-bar-wrapper {
+    width: 100%;
+    height: 420px; /* Altura aumentada para aprovechar mejor el espacio */
+    padding: 1.5rem 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.services-chart-bar-wrapper.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.services-chart-empty {
+    text-align: center;
+    padding: 2rem;
+    opacity: 0.6;
+    color: var(--text-color);
+}
+
+/* Animaciones fluidas para las barras */
+.services-chart-bar-wrapper canvas {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efectos hover mejorados en el canvas */
+.services-chart-bar-wrapper canvas:hover {
+    cursor: pointer;
+}
+
+[data-theme='dark'] .services-chart-bar-wrapper {
+    filter: brightness(1.05);
+}

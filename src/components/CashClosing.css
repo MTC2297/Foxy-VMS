@@ -1,0 +1,530 @@
+.cashclosing-container {
+    animation: fadeIn 0.5s ease;
+}
+
+.cashclosing-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+}
+
+.cashclosing-panel {
+    padding: 1.3rem;
+    border-radius: 15px;
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.panel-title h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+.cashclosing-panel .form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.cashclosing-panel label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    color: var(--primary-color);
+}
+
+[data-theme='dark'] .cashclosing-panel label,
+[data-theme='dark'] .panel-title h3 {
+    color: var(--secondary-color);
+}
+
+.cashclosing-panel input,
+.cashclosing-panel select,
+.cashclosing-panel textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text-color);
+    outline: none;
+    box-sizing: border-box;
+}
+
+[data-theme='dark'] .cashclosing-panel input,
+[data-theme='dark'] .cashclosing-panel select,
+[data-theme='dark'] .cashclosing-panel textarea {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: var(--glass-border);
+}
+
+.notes-block {
+    margin-top: 1rem;
+}
+
+.notes-block textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.kpi-row {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+}
+
+.kpi-mini {
+    padding: 0.9rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--glass-border);
+}
+
+[data-theme='dark'] .kpi-mini {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.kpi-mini .kpi-label {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.65;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.kpi-mini .kpi-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+[data-theme='dark'] .kpi-mini .kpi-value {
+    color: var(--secondary-color);
+}
+
+.kpi-mini.pos .kpi-value {
+    color: #2e7d32;
+}
+
+.kpi-mini.neg .kpi-value {
+    color: #c62828;
+}
+
+.method-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.method-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--glass-border);
+}
+
+[data-theme='dark'] .method-row {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.method-name {
+    font-weight: 700;
+}
+
+.method-value {
+    font-weight: 800;
+}
+
+.expense-form {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 0.7fr 0.9fr 0.9fr;
+    gap: 0.6rem;
+    align-items: end;
+    margin-bottom: 1rem;
+}
+
+.btn-add-expense {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-add-expense:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+}
+
+[data-theme='dark'] .btn-add-expense {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme='dark'] .btn-add-expense:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%);
+    box-shadow: 0 6px 16px rgba(255, 111, 0, 0.4);
+    transform: translateY(-2px);
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fluidGradientTransition {
+    0% {
+        background: rgba(255, 111, 0, 0.15);
+        color: white;
+    }
+    10% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.4) 0%, rgba(255, 111, 0, 0.2) 100%);
+        color: white;
+    }
+    25% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.7) 0%, rgba(255, 111, 0, 0.3) 100%);
+        color: white;
+    }
+    40% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.9) 0%, rgba(44, 110, 145, 0.2) 100%);
+        color: white;
+    }
+    55% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.5) 100%);
+        color: white;
+    }
+    70% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.75) 100%);
+        color: white;
+    }
+    85% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.9) 100%);
+        color: white;
+    }
+    100% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%);
+        color: white;
+    }
+}
+
+.expenses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.expense-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--glass-border);
+}
+
+[data-theme='dark'] .expense-row {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.expense-title {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.expense-method {
+    font-size: 0.72rem;
+    font-weight: 800;
+    opacity: 0.65;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(44, 110, 145, 0.12);
+}
+
+[data-theme='dark'] .expense-method {
+    background: rgba(255, 111, 0, 0.12);
+}
+
+.expense-desc {
+    opacity: 0.7;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.expense-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.expense-amount {
+    font-weight: 900;
+}
+
+.expense-del {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 0, 0, 0.12);
+    color: #ff4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Denominaciones de conteo físico */
+.denominations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.denomination-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(44, 110, 145, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(44, 110, 145, 0.1);
+}
+
+.denomination-item label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0;
+}
+
+.denomination-item input {
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.denomination-subtotal {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+[data-theme='dark'] .denomination-item {
+    background: rgba(255, 111, 0, 0.05);
+    border-color: rgba(255, 111, 0, 0.1);
+}
+
+[data-theme='dark'] .denomination-subtotal {
+    color: var(--secondary-color);
+}
+
+/* Mejoras en modo oscuro */
+[data-theme='dark'] .cashclosing-panel label,
+[data-theme='dark'] .panel-title h3,
+[data-theme='dark'] .panel-title h4 {
+    color: var(--text-color) !important;
+}
+
+[data-theme='dark'] .method-row {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='dark'] .expense-row {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Botones de exportación y guardar solo con iconos */
+.export-btn,
+.save-btn {
+    padding: 10px !important;
+    min-width: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+}
+
+/* Asegurar que el botón de guardar tenga color blanco para el icono */
+.save-btn {
+    color: white !important;
+}
+
+.save-btn i {
+    color: white !important;
+}
+
+[data-theme='dark'] .save-btn {
+    color: white !important;
+}
+
+[data-theme='dark'] .save-btn i {
+    color: white !important;
+}
+
+.export-btn i,
+.save-btn i,
+.save-btn svg {
+    font-size: 1.2rem !important;
+    margin: 0 !important;
+    color: inherit !important;
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.save-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: white !important;
+    fill: none !important;
+}
+
+[data-theme='dark'] .save-btn svg {
+    stroke: white !important;
+    fill: none !important;
+}
+
+.export-btn i.fi-ts-spinner,
+.save-btn i.fi-ts-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Reducir espacio entre botones */
+.cashclosing-container .header-actions {
+    gap: 0.5rem;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+}
+
+@media (max-width: 768px) {
+    .cashclosing-container .header-actions {
+        gap: 0 !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+    }
+    
+    .cashclosing-container .export-btn,
+    .cashclosing-container .save-btn {
+        padding: 10px !important;
+        min-width: 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+    }
+    
+    /* Asegurar que no haya márgenes adicionales en los botones */
+    .cashclosing-container .header-actions .export-btn:first-child {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+    
+    .cashclosing-container .header-actions .save-btn:last-child {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    /* Espacio mínimo controlado solo entre botones adyacentes */
+    .cashclosing-container .header-actions .export-btn + .save-btn {
+        margin-left: 0.15rem !important;
+    }
+}
+
+@media (max-width: 1100px) {
+    .cashclosing-grid {
+        grid-template-columns: 1fr;
+    }
+    .expense-form {
+        grid-template-columns: 1fr 1fr;
+    }
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cashclosing-panel .form-row {
+        grid-template-columns: 1fr;
+    }
+    .denominations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* En móvil, apilar elementos del cashclosing-panel verticalmente */
+@media (max-width: 768px) {
+    .cashclosing-panel {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+    
+    .cashclosing-panel .form-row {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    
+    .cashclosing-panel .form-group {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    .expense-form {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    
+    .kpi-row {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    
+    .denominations-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    
+    .cashclosing-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+}

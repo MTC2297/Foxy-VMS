@@ -1,0 +1,51 @@
+.species-chart-wrapper {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1s ease, transform 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.species-chart-wrapper.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.species-chart-empty {
+    text-align: center;
+    padding: 2rem;
+    opacity: 0.6;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Animaciones fluidas para el gráfico */
+.species-chart-wrapper canvas {
+    animation: fadeInScale 1.2s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Efectos hover mejorados */
+.species-chart-wrapper canvas:hover {
+    cursor: pointer;
+}
+
+[data-theme='dark'] .species-chart-wrapper {
+    filter: brightness(1.05);
+}

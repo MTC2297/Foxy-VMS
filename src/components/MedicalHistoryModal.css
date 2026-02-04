@@ -1,0 +1,220 @@
+/* Estilos del overlay - Asegurar que cubra toda la pantalla incluyendo sidebar */
+.modal-overlay:has(.medical-history-modal),
+.modal-overlay:has(.history-modal),
+div.modal-overlay:has(.medical-history-modal),
+div.modal-overlay:has(.history-modal) {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 10000 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Desktop: padding del overlay */
+@media (min-width: 769px) {
+    .modal-overlay:has(.medical-history-modal),
+    .modal-overlay:has(.history-modal) {
+        padding: 2rem !important;
+    }
+}
+
+.medical-history-modal,
+.modal-content.medical-history-modal,
+.modal-content.foxy-glass.medical-history-modal {
+    max-width: 650px !important;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10001 !important;
+    position: relative !important;
+    margin: auto !important;
+    width: 100%;
+}
+
+/* Desktop: ajustar altura máxima */
+@media (min-width: 769px) {
+    .medical-history-modal {
+        max-height: calc(100vh - 4rem) !important;
+    }
+}
+
+.patient-header-info p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 0.2rem;
+}
+
+.history-body {
+    margin: 1.5rem 0;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.history-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: relative;
+    padding-left: 20px;
+}
+
+.history-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--primary-color);
+    opacity: 0.2;
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1.5rem;
+    padding: 1.2rem;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.history-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 10px rgba(44, 110, 145, 0.3);
+}
+
+.history-date {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.history-date .date {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+
+.history-date .time {
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.history-content h4 {
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+}
+
+.history-content .status {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.status-text.completada {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.status-text.pendiente {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.status-text.cancelada {
+    color: #ff4444;
+    font-weight: 600;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 3rem;
+    opacity: 0.6;
+}
+
+/* Scrollbar styling */
+.history-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.history-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+[data-theme='dark'] .history-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* MÓVIL - Igual que AddProductModal */
+@media (max-width: 768px) {
+    /* Overlay con padding para separación */
+    .modal-overlay:has(.medical-history-modal),
+    .modal-overlay:has(.history-modal),
+    .modal-overlay {
+        padding: 1rem !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Modal con márgenes y padding */
+    .modal-overlay .modal-content.medical-history-modal,
+    .modal-overlay .medical-history-modal,
+    .medical-history-modal {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - 2rem) !important;
+        margin: 1rem auto !important;
+        border-radius: 12px !important;
+        padding: 1.5rem !important;
+    }
+    
+    .medical-history-modal .modal-header {
+        padding: 0 !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .history-body {
+        padding: 0 !important;
+        padding-right: 0.5rem !important;
+        margin: 0 !important;
+    }
+    
+    .modal-footer {
+        padding: 0 !important;
+        margin-top: 1rem !important;
+        padding-top: 1rem !important;
+    }
+    
+    .history-item {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+    }
+}

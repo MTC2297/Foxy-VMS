@@ -1,0 +1,200 @@
+/* Estilos del overlay - Asegurar que cubra toda la pantalla */
+.modal-overlay:has(.product-modal) {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 10000 !important;
+}
+
+/* Desktop: padding del overlay */
+@media (min-width: 769px) {
+    .modal-overlay:has(.product-modal) {
+        padding: 2rem !important;
+    }
+}
+
+.product-modal {
+    max-width: 600px !important;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10001 !important;
+    position: relative !important;
+}
+
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    padding-right: 0.5rem;
+    margin-right: -0.5rem;
+}
+
+/* Scrollbar styling for product form */
+.product-form::-webkit-scrollbar {
+    width: 6px;
+}
+
+.product-form::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.product-form::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+[data-theme='dark'] .product-form::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.product-form::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .product-form::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+[data-theme='dark'] .form-group label {
+    color: var(--secondary-color);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text-color);
+    outline: none;
+    transition: var(--transition);
+}
+
+[data-theme='dark'] .form-group input,
+[data-theme='dark'] .form-group select {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: var(--glass-border);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(44, 110, 145, 0.1);
+}
+
+.modal-footer {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.btn-cancel,
+.btn-save {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn-cancel {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-color);
+}
+
+[data-theme='dark'] .btn-cancel {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-save {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-save:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* Ensure modal header is fixed */
+.product-modal .modal-header {
+    flex-shrink: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* MÓVIL - Agregar separación en los bordes */
+@media (max-width: 768px) {
+    /* Overlay con padding para separación */
+    .modal-overlay:has(.product-modal),
+    .modal-overlay {
+        padding: 1rem !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Modal con márgenes y padding */
+    .modal-overlay .modal-content.product-modal,
+    .modal-overlay .product-modal,
+    .product-modal {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - 2rem) !important;
+        margin: 1rem auto !important;
+        border-radius: 12px !important;
+        padding: 1.5rem !important;
+    }
+    
+    .product-modal .modal-header {
+        padding: 0 !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .product-form {
+        padding: 0 !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    .product-modal .modal-footer {
+        padding: 0 !important;
+        margin-top: 1rem !important;
+        padding-top: 1rem !important;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr !important;
+    }
+}

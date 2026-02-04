@@ -1,0 +1,2778 @@
+/* Estilos del overlay - Asegurar que cubra toda la pantalla incluyendo sidebar */
+.modal-overlay.clinical-overlay,
+.modal-overlay:has(.clinical-record-container),
+div.modal-overlay.clinical-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 10000 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    animation: fadeIn 0.3s ease !important;
+}
+
+/* Desktop: padding del overlay */
+@media (min-width: 769px) {
+    .modal-overlay.clinical-overlay,
+    .modal-overlay:has(.clinical-record-container) {
+        padding: 2rem !important;
+    }
+}
+
+.modal-content.clinical-record-container,
+.modal-content.foxy-glass.clinical-record-container {
+    width: 95vw !important;
+    height: 90vh !important;
+    max-width: 1200px !important;
+    max-height: 90vh !important;
+    display: grid !important;
+    grid-template-columns: 280px 1fr !important;
+    grid-template-rows: 1fr !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid var(--glass-border) !important;
+    position: relative !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+    margin: auto !important;
+    box-sizing: border-box !important;
+    z-index: 10001 !important;
+}
+
+/* Desktop: ajustar altura máxima y asegurar que sidebar siempre esté visible */
+@media (min-width: 769px) {
+    .modal-content.clinical-record-container {
+        max-height: calc(100vh - 4rem) !important;
+        height: calc(100vh - 4rem) !important;
+        grid-template-columns: 280px 1fr !important; /* Sidebar siempre visible en desktop */
+    }
+    
+    /* Ocultar botón toggle en desktop */
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+    
+    /* Sidebar siempre visible en desktop */
+    .clinical-sidebar {
+        position: relative !important;
+        transform: none !important;
+        display: flex !important;
+    }
+}
+
+[data-theme='dark'] .modal-content.clinical-record-container {
+    background: rgba(30, 41, 59, 0.95) !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Sidebar */
+.clinical-sidebar {
+    background: rgba(255, 255, 255, 0.3);
+    border-right: 1px solid rgba(44, 110, 145, 0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    height: 100%;
+}
+
+.clinical-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.clinical-sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.clinical-sidebar::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.clinical-sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+[data-theme='dark'] .clinical-sidebar {
+    background: rgba(51, 65, 85, 0.4);
+    border-right-color: rgba(255, 255, 255, 0.1);
+}
+
+.patient-profile-mini {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.avatar-img,
+.avatar-img-large {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.avatar-large {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 3px solid var(--primary-color);
+    overflow: hidden;
+}
+
+.breed-tag {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.medical-record-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    background: rgba(44, 110, 145, 0.1);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.medical-record-number svg {
+    flex-shrink: 0;
+}
+
+.patient-details-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.detail-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-tag svg {
+    flex-shrink: 0;
+}
+
+.patient-color {
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text-color);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.clinical-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    padding-right: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.clinical-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.clinical-nav::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.clinical-nav::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.clinical-nav::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+.clinical-nav button {
+    background: transparent;
+    border: none;
+    padding: 1rem;
+    text-align: left;
+    color: var(--text-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.clinical-nav button svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+.clinical-nav button span {
+    flex: 1;
+}
+
+.clinical-nav button:hover {
+    background: rgba(255, 111, 0, 0.1);
+}
+
+.clinical-nav button.active {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] .clinical-nav button {
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme='dark'] .clinical-nav button.active {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%);
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+    animation: fluidGradientTransition 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+[data-theme='dark'] .clinical-nav button.active,
+[data-theme='dark'] .clinical-nav button.active *,
+[data-theme='dark'] .clinical-nav button.active span,
+[data-theme='dark'] .clinical-nav button.active svg {
+    color: white !important;
+    stroke: white !important;
+}
+
+@keyframes fluidGradientTransition {
+    0% {
+        background: rgba(255, 111, 0, 0.15);
+        color: white;
+    }
+    10% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.4) 0%, rgba(255, 111, 0, 0.2) 100%);
+        color: white;
+    }
+    25% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.7) 0%, rgba(255, 111, 0, 0.3) 100%);
+        color: white;
+    }
+    40% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.9) 0%, rgba(44, 110, 145, 0.2) 100%);
+        color: white;
+    }
+    55% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.5) 100%);
+        color: white;
+    }
+    70% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.75) 100%);
+        color: white;
+    }
+    85% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.9) 100%);
+        color: white;
+    }
+    100% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%);
+        color: white;
+    }
+}
+
+[data-theme='dark'] .clinical-nav button:hover {
+    background: rgba(255, 111, 0, 0.15);
+}
+
+/* Tabs internos del historial */
+.history-internal-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.history-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 0.6rem 1rem;
+    text-align: left;
+    color: var(--text-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.history-tab-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+.history-tab-btn:hover {
+    background: rgba(255, 111, 0, 0.1);
+}
+
+.history-tab-btn.active {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 8px rgba(44, 110, 145, 0.2);
+}
+
+.history-tab-btn.active svg {
+    stroke: white;
+}
+
+[data-theme='dark'] .history-tab-btn {
+    background: transparent;
+    color: var(--text-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] .history-tab-btn:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    color: white !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+[data-theme='dark'] .history-tab-btn:hover svg {
+    stroke: white !important;
+}
+
+[data-theme='dark'] .history-tab-btn.active {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(255, 111, 0, 0.3);
+    animation: fluidGradientTransition 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+[data-theme='dark'] .history-tab-btn.active svg {
+    stroke: white !important;
+}
+
+.clinical-nav button.active svg {
+    stroke: white;
+}
+
+.clinical-footer {
+    margin-top: auto;
+    flex-shrink: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.btn-close-clinical {
+    width: 100%;
+    padding: 0.8rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Botón de cerrar expediente externo */
+.btn-close-expediente-external {
+    position: fixed;
+    top: calc(5vh - 10px);
+    right: calc(50% - min(600px, 47.5vw) - 10px);
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--glass-border);
+    border-radius: 50%;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+    z-index: 10002 !important; /* Por delante del modal (z-index: 10001) */
+}
+
+@media (max-width: 1263px) {
+    .btn-close-expediente-external {
+        right: calc(2.5vw - 10px);
+    }
+}
+
+.btn-close-expediente-external:hover {
+    background: #FF6F00;
+    color: white;
+    border-color: #FF6F00;
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(255, 111, 0, 0.3);
+}
+
+.btn-close-expediente-external:active {
+    transform: scale(0.95);
+}
+
+[data-theme='dark'] .btn-close-expediente-external {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: var(--glass-border);
+}
+
+[data-theme='dark'] .btn-close-expediente-external:hover {
+    background: #FF6F00;
+    border-color: #FF6F00;
+}
+
+/* Main Content */
+.clinical-main-content {
+    padding: 2.5rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    min-height: 0;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme='dark'] .clinical-main-content {
+    background: rgba(30, 41, 59, 0.3);
+}
+
+.tab-pane h3 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+/* Vital Stats */
+.vital-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stat-card .label {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.stat-card .value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.vital-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    font-weight: 800;
+    width: 100%;
+    padding: 8px;
+    border-radius: 12px;
+    outline: none;
+    margin-top: 5px;
+    text-align: center;
+    appearance: textfield;
+    /* Firefox */
+}
+
+/* Ocultar flechas en Chrome, Safari, Edge y Opera */
+.vital-input::-webkit-outer-spin-button,
+.vital-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.trend {
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.trend.positive {
+    background: rgba(44, 110, 145, 0.1);
+    color: var(--primary-color);
+}
+
+.trend.negative {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+}
+
+[data-theme='dark'] .vital-input {
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.section-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.btn-action-small {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 0;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+    width: 120px;
+    height: 28px;
+    min-width: 120px;
+    max-width: 120px;
+    min-height: 28px;
+    max-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.btn-action-small:hover {
+    background: rgba(255, 111, 0, 0.9);
+    transform: none !important;
+    box-shadow: none !important;
+    width: 120px !important;
+    height: 28px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+}
+
+.btn-action-small:active,
+.btn-action-small:focus {
+    transform: none !important;
+    box-shadow: none !important;
+    outline: none;
+    background: var(--secondary-color);
+    width: 120px !important;
+    height: 28px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+}
+
+.btn-action-small.btn-save {
+    background: var(--primary-color) !important;
+    box-shadow: none !important;
+    width: 120px !important;
+    height: 28px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    transform: none !important;
+}
+
+.btn-action-small.btn-save:hover {
+    background: rgba(44, 110, 145, 0.9) !important;
+    transform: none !important;
+    box-shadow: none !important;
+    width: 120px !important;
+    height: 28px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+}
+
+.btn-action-small.btn-save:active,
+.btn-action-small.btn-save:focus {
+    transform: none !important;
+    box-shadow: none !important;
+    outline: none;
+    background: var(--primary-color) !important;
+    width: 120px !important;
+    height: 28px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+}
+
+[data-theme='dark'] .btn-action-small {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-action-small.btn-save {
+    background: linear-gradient(135deg, #2C6E91 0%, var(--primary-color) 100%) !important;
+    box-shadow: 0 2px 8px rgba(44, 110, 145, 0.3) !important;
+}
+
+[data-theme='dark'] .btn-action-small.btn-save:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.4) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+[data-theme='dark'] .btn-action-small:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.event-time {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    margin-top: 0.2rem;
+}
+
+.event-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.btn-delete-event {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    min-width: 35px;
+    min-height: 35px;
+}
+
+.btn-delete-event:hover {
+    transform: scale(1.15);
+}
+
+.btn-delete-event svg {
+    width: 18px;
+    height: 18px;
+    stroke: #c62828;
+    transition: all 0.3s ease;
+}
+
+.btn-delete-event:hover svg {
+    stroke: #d32f2f;
+}
+
+.note-content {
+    flex: 1;
+}
+
+.note-content p {
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+}
+
+.alerts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.alerts-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.btn-alert-add {
+    background: transparent;
+    color: var(--primary-color);
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-alert-add:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.btn-alert-add svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-color);
+    stroke: var(--primary-color);
+    display: block;
+}
+
+.btn-alert-edit {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-alert-edit:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.btn-alert-edit.active {
+    opacity: 1;
+}
+
+[data-theme='dark'] .btn-alert-edit {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-alert-edit svg {
+    stroke: white !important;
+    color: white !important;
+}
+
+[data-theme='dark'] .btn-alert-edit:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    border-color: var(--secondary-color) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+[data-theme='dark'] .btn-alert-edit.active {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+[data-theme='dark'] .btn-alert-edit:hover svg,
+[data-theme='dark'] .btn-alert-edit.active svg {
+    stroke: white !important;
+    color: white !important;
+}
+
+.btn-alert-edit svg {
+    width: 20px;
+    height: 20px;
+    color: var(--secondary-color);
+    stroke: var(--secondary-color);
+    display: block;
+}
+
+.quick-alert-form {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--glass-bg);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.quick-alert-form form {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.quick-alert-form input {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    height: auto;
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+    box-sizing: border-box;
+}
+
+[data-theme='dark'] .quick-alert-form input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+}
+
+.quick-alert-form input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(44, 110, 145, 0.1);
+    background: var(--white);
+}
+
+[data-theme='dark'] .quick-alert-form input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.quick-alert-form input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    opacity: 0.7;
+}
+
+[data-theme='dark'] .quick-alert-form input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.quick-alert-buttons {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.btn-save-alert,
+.btn-cancel-alert {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    background: transparent;
+}
+
+.btn-save-alert {
+    color: var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-save-alert:hover {
+    background: rgba(44, 110, 145, 0.1);
+    transform: scale(1.1);
+}
+
+.btn-save-alert svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--primary-color);
+    display: block;
+}
+
+.btn-cancel-alert {
+    color: rgba(255, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cancel-alert:hover {
+    background: rgba(255, 0, 0, 0.1);
+    transform: scale(1.1);
+    color: #ff4444;
+}
+
+[data-theme='dark'] .btn-save-alert {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    border: 1px solid rgba(255, 111, 0, 0.3) !important;
+    color: white !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-save-alert:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    border-color: var(--secondary-color) !important;
+    color: white !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: scale(1.1);
+}
+
+[data-theme='dark'] .btn-save-alert:hover svg {
+    stroke: white !important;
+}
+
+.btn-cancel-alert svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    display: block;
+}
+
+.clinical-alerts {
+    padding: 1.5rem;
+    padding-bottom: 1.8rem;
+}
+
+.clinical-alerts h3 {
+    margin: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+}
+
+.clinical-alerts ul {
+    list-style-position: inside;
+    padding: 0;
+    margin: 0;
+    padding-left: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.clinical-alerts ul li {
+    padding: 0.5rem 0;
+    padding-left: 0.5rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.clinical-alerts ul li:first-child {
+    padding-top: 0.25rem;
+}
+
+.clinical-alerts ul li:last-child {
+    padding-bottom: 0.25rem;
+}
+
+.add-alert-form {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.add-alert-form input {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    height: auto;
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+    box-sizing: border-box;
+}
+
+[data-theme='dark'] .add-alert-form input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+}
+
+.add-alert-form input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(44, 110, 145, 0.1);
+    background: var(--white);
+}
+
+[data-theme='dark'] .add-alert-form input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.add-alert-form input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    opacity: 0.7;
+}
+
+[data-theme='dark'] .add-alert-form input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-add-alert-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.btn-add-alert-icon:hover {
+    transform: scale(1.15);
+}
+
+.btn-add-alert-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: #2C6E91;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.btn-add-alert-icon:hover svg {
+    stroke: #235d7a;
+}
+
+[data-theme='dark'] .btn-add-alert-icon {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    border: 1px solid rgba(255, 111, 0, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-add-alert-icon:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    border-color: var(--secondary-color) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: scale(1.15);
+}
+
+[data-theme='dark'] .btn-add-alert-icon:hover svg {
+    stroke: white !important;
+}
+
+.editable-alerts-list {
+    list-style: none;
+    padding: 0;
+}
+
+.editable-alerts-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--glass-border);
+    gap: 0.5rem;
+}
+
+.editable-alerts-list li > span {
+    flex: 1;
+    word-break: break-word;
+}
+
+.alert-actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.btn-edit-alert,
+.btn-delete-alert {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    min-width: 35px;
+    min-height: 35px;
+}
+
+.btn-edit-alert {
+    color: var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-edit-alert:hover {
+    background: rgba(44, 110, 145, 0.1);
+    transform: scale(1.1);
+}
+
+[data-theme='dark'] .btn-edit-alert {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    border: 1px solid rgba(255, 111, 0, 0.3) !important;
+    color: white !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-edit-alert:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    border-color: var(--secondary-color) !important;
+    color: white !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: scale(1.1);
+}
+
+[data-theme='dark'] .btn-edit-alert:hover svg {
+    stroke: white !important;
+}
+
+.btn-edit-alert svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--primary-color);
+    display: block;
+}
+
+.btn-delete-alert {
+    color: #c62828;
+}
+
+.btn-delete-alert:hover {
+    transform: scale(1.15);
+}
+
+.btn-delete-alert svg {
+    width: 18px;
+    height: 18px;
+    stroke: #c62828;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.btn-delete-alert:hover svg {
+    stroke: #d32f2f;
+}
+
+.btn-delete-alert:hover {
+    background: rgba(255, 0, 0, 0.1);
+    transform: scale(1.1);
+    color: #ff4444;
+}
+
+.btn-delete-alert svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    display: block;
+}
+
+.edit-alert-form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+}
+
+.edit-alert-form input {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--primary-color);
+    padding: 0.6rem 0.8rem;
+    height: auto;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+    box-sizing: border-box;
+}
+
+[data-theme='dark'] .edit-alert-form input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+.edit-alert-form input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.1);
+}
+
+.edit-alert-buttons {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+}
+
+.btn-save-edit-alert,
+.btn-cancel-edit-alert {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    border-radius: 4px;
+}
+
+.btn-save-edit-alert {
+    color: var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-save-edit-alert:hover {
+    background: rgba(44, 110, 145, 0.1);
+    transform: scale(1.1);
+}
+
+.btn-save-edit-alert svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--primary-color);
+    display: block;
+}
+
+.btn-cancel-edit-alert {
+    color: rgba(255, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cancel-edit-alert:hover {
+    background: rgba(255, 0, 0, 0.1);
+    transform: scale(1.1);
+    color: #ff4444;
+}
+
+[data-theme='dark'] .btn-save-edit-alert {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    border: 1px solid rgba(255, 111, 0, 0.3) !important;
+    color: white !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-save-edit-alert:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    border-color: var(--secondary-color) !important;
+    color: white !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: scale(1.1);
+}
+
+[data-theme='dark'] .btn-save-edit-alert:hover svg {
+    stroke: white !important;
+}
+
+.btn-cancel-edit-alert svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    display: block;
+}
+
+.btn-save:not(.btn-action-small) {
+    background: var(--primary-color) !important;
+    box-shadow: 0 4px 10px rgba(44, 110, 145, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] .btn-save:not(.btn-action-small) {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    box-shadow: 0 4px 10px rgba(255, 111, 0, 0.3) !important;
+}
+
+[data-theme='dark'] .btn-save:not(.btn-action-small):hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: translateY(-2px);
+}
+
+.empty-alert {
+    opacity: 0.5;
+    font-style: italic;
+    text-align: center;
+    padding: 1rem;
+}
+
+.clinical-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.timeline-event {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    padding: 0.75rem 1rem;
+    gap: 1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    align-items: start;
+    transition: all 0.2s ease;
+}
+
+.timeline-event.clickable-event {
+    cursor: pointer;
+}
+
+.timeline-event.clickable-event:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.15);
+}
+
+[data-theme='dark'] .timeline-event.clickable-event:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.25);
+}
+
+.event-date {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    gap: 0.25rem;
+}
+
+.event-date span:first-child {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.event-type {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.event-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.event-details h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.25rem;
+}
+
+.event-details p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-color-secondary);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.event-details strong {
+    font-weight: 600;
+    color: var(--text-color);
+    min-width: fit-content;
+}
+
+.event-details .notes-small {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    font-style: italic;
+    margin-top: 0.25rem;
+}
+
+.event-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-delete-event {
+    background: transparent;
+    border: none;
+    color: var(--secondary-color);
+    cursor: pointer;
+    padding: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+    opacity: 0.7;
+}
+
+.btn-delete-event:hover {
+    background: rgba(255, 111, 0, 0.1);
+    opacity: 1;
+}
+
+/* Lista compacta para historial médico */
+.history-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.history-info p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-color-secondary);
+}
+
+.history-info strong {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Estilos del overlay para modales de detalles - Asegurar que cubra toda la pantalla */
+.modal-overlay.history-detail-overlay,
+.modal-overlay:has(.history-detail-modal),
+div.modal-overlay.history-detail-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 10000 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Desktop: padding del overlay */
+@media (min-width: 769px) {
+    .modal-overlay.history-detail-overlay,
+    .modal-overlay:has(.history-detail-modal) {
+        padding: 2rem !important;
+    }
+}
+
+/* Modal de Detalles del Historial */
+.history-detail-modal,
+.modal-content.history-detail-modal,
+.modal-content.foxy-glass.history-detail-modal {
+    max-width: 700px !important;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    z-index: 10001 !important;
+    position: relative !important;
+    margin: auto !important;
+    width: 100%;
+}
+
+/* Desktop: ajustar altura máxima */
+@media (min-width: 769px) {
+    .history-detail-modal,
+    .modal-content.history-detail-modal {
+        max-height: calc(100vh - 4rem) !important;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.btn-close-modal {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+    opacity: 0.7;
+}
+
+.btn-close-modal:hover {
+    background: rgba(255, 111, 0, 0.1);
+    opacity: 1;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.detail-section h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.detail-row {
+    display: flex;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-row strong {
+    min-width: 150px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.detail-row span {
+    color: var(--text-color-secondary);
+    flex: 1;
+}
+
+.soap-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+}
+
+.soap-line {
+    padding: 0.5rem 0;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.soap-line strong {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* SOAP Form */
+.soap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+/* Forzar que todos los form-row en el formulario SOAP sean verticales */
+.soap-form .form-row,
+.tab-pane .form-row,
+.clinical-main-content .form-row,
+.soap-grid .form-row,
+.soap-legal-section .form-row,
+.soap-grid .form-row[style*="grid-template-columns"],
+.soap-legal-section .form-row[style*="grid-template-columns"],
+.clinical-main-content .form-row[style*="grid-template-columns"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+}
+
+/* Asegurar que los form-group dentro de form-row también ocupen todo el ancho */
+.form-row .form-group {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 1rem !important;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+}
+
+
+[data-theme='dark'] .form-group label {
+    color: var(--secondary-color);
+    opacity: 0.9;
+}
+
+/* Estilos para inputs dentro de form-group en formularios SOAP */
+.soap-form .form-group input,
+.soap-form .form-group input[type="text"],
+.soap-form .form-group input[type="number"],
+.soap-form .form-group input[type="date"],
+.soap-form .form-group input[type="time"],
+.soap-form .form-group textarea,
+.soap-form .form-group select {
+    width: 100% !important;
+    background: var(--white) !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 0.8rem 1rem !important;
+    border-radius: 10px !important;
+    color: var(--text-color) !important;
+    outline: none !important;
+    font-family: inherit !important;
+}
+
+[data-theme='dark'] .soap-form .form-group input,
+[data-theme='dark'] .soap-form .form-group input[type="text"],
+[data-theme='dark'] .soap-form .form-group input[type="number"],
+[data-theme='dark'] .soap-form .form-group input[type="date"],
+[data-theme='dark'] .soap-form .form-group input[type="time"],
+[data-theme='dark'] .soap-form .form-group textarea,
+[data-theme='dark'] .soap-form .form-group select {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+.soap-form .form-group input::placeholder,
+.soap-form .form-group textarea::placeholder {
+    color: #999;
+}
+
+[data-theme='dark'] .soap-form .form-group input::placeholder,
+[data-theme='dark'] .soap-form .form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.soap-form .form-group textarea {
+    min-height: 120px;
+    resize: none;
+}
+
+.soap-form .form-group select {
+    cursor: pointer;
+}
+
+.soap-form .form-group select option {
+    background: var(--white);
+    color: var(--text-color);
+}
+
+[data-theme='dark'] .soap-form .form-group select option {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.soap-form textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    border-radius: 12px;
+    color: var(--text-color);
+    font-family: inherit;
+    resize: none;
+    outline: none;
+}
+
+[data-theme='dark'] .soap-form textarea {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+.soap-form textarea::placeholder {
+    color: #999;
+}
+
+[data-theme='dark'] .soap-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.soap-form input {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    color: var(--text-color);
+    outline: none;
+    font-family: inherit;
+}
+
+.soap-form input::placeholder {
+    color: #999;
+}
+
+[data-theme='dark'] .soap-form input,
+[data-theme='dark'] .soap-form input[type="text"],
+[data-theme='dark'] .soap-form input[type="number"],
+[data-theme='dark'] .soap-form input[type="date"],
+[data-theme='dark'] .soap-form input[type="time"] {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme='dark'] .soap-form input::placeholder,
+[data-theme='dark'] .soap-form input[type="text"]::placeholder,
+[data-theme='dark'] .soap-form input[type="number"]::placeholder,
+[data-theme='dark'] .soap-form input[type="date"]::placeholder,
+[data-theme='dark'] .soap-form input[type="time"]::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.soap-form select {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    color: var(--text-color);
+    outline: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+[data-theme='dark'] .soap-form select {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+.soap-form select option {
+    background: var(--white);
+    color: var(--text-color);
+}
+
+[data-theme='dark'] .soap-form select option {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.vaccine-form {
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+/* Espaciado mejorado para formulario de Exámenes Complementarios */
+.vaccine-form .form-row {
+    margin-top: 1.5rem !important;
+}
+
+.vaccine-form .form-row:first-of-type {
+    margin-top: 0 !important;
+}
+
+.vaccine-form .form-group {
+    margin-top: 1.5rem !important;
+}
+
+.vaccine-form .form-row + .form-group {
+    margin-top: 1.5rem !important;
+}
+
+.vaccine-form .form-group + .form-row {
+    margin-top: 1.5rem !important;
+}
+
+.vaccine-form .form-group:first-of-type {
+    margin-top: 0 !important;
+}
+
+.next-dose-tag {
+    display: inline-block;
+    background: rgba(44, 110, 145, 0.1);
+    color: var(--primary-color);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+.notes-small {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    font-style: italic;
+    margin-top: 0.3rem;
+}
+
+.btn-save-soap {
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 111, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-save-soap:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(255, 111, 0, 0.3);
+}
+
+[data-theme='dark'] .btn-save-soap {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    box-shadow: 0 10px 20px rgba(255, 111, 0, 0.3) !important;
+}
+
+[data-theme='dark'] .btn-save-soap:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    box-shadow: 0 12px 24px rgba(255, 111, 0, 0.4) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: translateY(-2px);
+}
+
+/* Botones de formulario (Guardar y Cancelar) */
+.btn-save-form,
+.btn-cancel-form {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: none !important;
+    transform: none !important;
+    width: auto;
+    min-width: 140px;
+}
+
+.btn-save-form {
+    background: var(--secondary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(255, 111, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-save-form:hover {
+    background: rgba(255, 111, 0, 0.9);
+    transform: none !important;
+}
+
+.btn-save-form:active,
+.btn-save-form:focus {
+    transform: none !important;
+    outline: none;
+    background: var(--secondary-color);
+}
+
+.btn-cancel-form {
+    background: #2C6E91;
+    color: white;
+    box-shadow: 0 4px 10px rgba(44, 110, 145, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cancel-form:hover {
+    background: rgba(44, 110, 145, 0.9);
+    transform: none !important;
+}
+
+.btn-cancel-form:active,
+.btn-cancel-form:focus {
+    transform: none !important;
+    outline: none;
+    background: #2C6E91;
+}
+
+[data-theme='dark'] .btn-save-form {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    box-shadow: 0 4px 10px rgba(255, 111, 0, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-save-form:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: none !important;
+}
+
+[data-theme='dark'] .btn-cancel-form {
+    background: linear-gradient(135deg, #2C6E91 0%, var(--primary-color) 100%) !important;
+    box-shadow: 0 4px 10px rgba(44, 110, 145, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-cancel-form:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: none !important;
+}
+
+.btn-save-form:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-print-form {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: none !important;
+    transform: none !important;
+    width: auto;
+    min-width: 140px;
+    background: #6B7280;
+    color: white;
+    box-shadow: 0 4px 10px rgba(107, 114, 128, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-print-form:hover {
+    background: rgba(107, 114, 128, 0.9);
+    transform: none !important;
+}
+
+.btn-print-form:active,
+.btn-print-form:focus {
+    transform: none !important;
+    outline: none;
+    background: #6B7280;
+}
+
+[data-theme='dark'] .btn-print-form {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    box-shadow: 0 4px 10px rgba(255, 111, 0, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme='dark'] .btn-print-form:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: none !important;
+}
+
+/* Animación de transición de gradiente para botones */
+@keyframes fluidGradientTransitionReverse {
+    0% {
+        background: rgba(44, 110, 145, 0.15);
+    }
+    8% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.3) 0%, rgba(44, 110, 145, 0.15) 100%);
+    }
+    16% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.5) 0%, rgba(44, 110, 145, 0.25) 100%);
+    }
+    24% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.65) 0%, rgba(44, 110, 145, 0.35) 100%);
+    }
+    32% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.8) 0%, rgba(44, 110, 145, 0.45) 100%);
+    }
+    40% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.9) 0%, rgba(255, 111, 0, 0.15) 100%);
+    }
+    48% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.95) 0%, rgba(255, 111, 0, 0.3) 100%);
+    }
+    56% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.45) 100%);
+    }
+    64% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.6) 100%);
+    }
+    72% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.75) 100%);
+    }
+    80% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.85) 100%);
+    }
+    88% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.92) 100%);
+    }
+    96% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.96) 100%);
+    }
+    100% {
+        background: linear-gradient(135deg, #2C6E91 0%, var(--secondary-color) 100%);
+    }
+}
+
+/* Animations */
+.fadeIn {
+    animation: clinicalFade 0.4s ease-out;
+}
+
+@keyframes clinicalFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.empty-history-state {
+    padding: 4rem 2rem;
+    text-align: center;
+    border: 2px dashed var(--border-color);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.empty-icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-history-state p {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.empty-history-state span {
+    opacity: 0.6;
+    font-size: 0.9rem;
+}
+
+[data-theme='dark'] .empty-history-state {
+    border-color: rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Botón toggle para menú móvil - Solo visible en móvil */
+.mobile-menu-toggle {
+    display: none; /* Oculto por defecto (solo visible en móvil) */
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 10002; /* Por delante del modal */
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+}
+
+/* Mostrar botón toggle solo en móvil */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex !important;
+    }
+}
+
+.mobile-menu-toggle svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.mobile-menu-toggle .menu-toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.mobile-menu-toggle.menu-open .menu-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.mobile-menu-toggle:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(44, 110, 145, 0.4);
+}
+
+[data-theme='dark'] .mobile-menu-toggle {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+}
+
+[data-theme='dark'] .mobile-menu-toggle:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 6px 16px rgba(44, 110, 145, 0.4);
+}
+
+/* Overlay para cerrar el menú en móvil */
+.mobile-menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    backdrop-filter: blur(2px);
+}
+
+@media (max-width: 900px) {
+    .modal-content.clinical-record-container {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: 1fr !important;
+        height: 100vh !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .mobile-menu-toggle {
+        display: flex !important;
+    }
+
+    .mobile-menu-overlay {
+        display: block !important;
+    }
+
+    .clinical-sidebar {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        padding: 3.5rem 1.5rem 1rem 1.5rem !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.5rem !important;
+        border-right: none !important;
+        border-bottom: none !important;
+        max-height: 100% !important;
+        max-width: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        backdrop-filter: blur(10px) !important;
+        z-index: 10000 !important;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .clinical-sidebar.mobile-open {
+        transform: translateX(0) !important;
+    }
+    
+    /* Asegurar que el contenido principal ocupe todo el espacio disponible */
+    .clinical-main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 1rem !important;
+        margin: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+        grid-column: 1 / -1 !important; /* Ocupar toda la columna del grid */
+        height: 100% !important;
+        max-height: 100% !important;
+    }
+    
+    /* Asegurar que todos los elementos hijos ocupen el ancho completo */
+    .clinical-main-content > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    
+    .clinical-main-content .tab-pane {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    [data-theme='dark'] .clinical-sidebar {
+        background: rgba(30, 41, 59, 0.98) !important;
+    }
+
+    .patient-profile-mini {
+        margin: 0 0 0.75rem 0 !important;
+        padding: 0 0.25rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
+        text-align: center !important;
+        padding-bottom: 0.75rem !important;
+        border-bottom: 1px solid rgba(44, 110, 145, 0.1) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .patient-profile-mini h2 {
+        font-size: 1.1rem !important;
+        margin: 0 !important;
+    }
+
+    .avatar-large {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 1.8rem !important;
+        margin: 0 !important;
+    }
+
+    .breed-tag {
+        font-size: 0.7rem !important;
+        padding: 0.15rem 0.5rem !important;
+    }
+
+    .medical-record-number {
+        font-size: 0.75rem !important;
+        padding: 0.3rem 0.6rem !important;
+    }
+
+    .patient-details-mini {
+        gap: 0.3rem !important;
+        margin-top: 0.3rem !important;
+        margin-bottom: 0.3rem !important;
+    }
+
+    .detail-tag {
+        font-size: 0.7rem !important;
+        padding: 0.2rem 0.5rem !important;
+    }
+
+    .patient-color {
+        font-size: 0.75rem !important;
+        padding: 0.3rem 0.6rem !important;
+        margin-top: 0.3rem !important;
+    }
+
+    .clinical-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        gap: 0.3rem !important;
+        max-height: calc(100vh - 220px) !important;
+        padding: 0 !important;
+        margin: 0.5rem 0 0 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        align-items: stretch !important;
+    }
+
+    .clinical-nav button {
+        white-space: normal !important;
+        padding: 0.5rem 0.75rem !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: left !important;
+        font-size: 0.8rem !important;
+        min-height: 42px !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(44, 110, 145, 0.2) !important;
+        border-radius: 6px !important;
+        margin: 0 0 0.3rem 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 0.5rem !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        box-sizing: border-box !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .clinical-nav button span {
+        display: block !important;
+        flex: 1 !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        line-height: 1.3 !important;
+    }
+
+    .clinical-nav button svg {
+        width: 18px !important;
+        height: 18px !important;
+        flex-shrink: 0 !important;
+        min-width: 18px !important;
+    }
+
+    .clinical-nav button.active {
+        background: var(--primary-color) !important;
+        color: white !important;
+        border-color: var(--primary-color) !important;
+    }
+
+    [data-theme='dark'] .clinical-nav button {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    [data-theme='dark'] .clinical-nav button.active {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+        border-color: var(--secondary-color) !important;
+    }
+
+    /* Input numérico personalizado con flechas */
+    .custom-number-input {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .number-input-field {
+        width: 100%;
+        padding: 0.5rem 2rem 0.5rem 0.75rem;
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--text-color);
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .number-input-field:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(44, 110, 145, 0.1);
+    }
+
+    .number-input-buttons {
+        position: absolute;
+        right: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        pointer-events: none;
+    }
+
+    .number-btn {
+        width: 18px;
+        height: 16px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--primary-color);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        pointer-events: all;
+        opacity: 0.7;
+    }
+
+    .number-btn:hover:not(:disabled) {
+        opacity: 1;
+        color: var(--primary-color);
+        transform: scale(1.15);
+    }
+
+    .number-btn:active:not(:disabled) {
+        transform: scale(1);
+    }
+
+    .number-btn:disabled {
+        opacity: 0.25;
+        cursor: not-allowed;
+    }
+
+    .number-btn svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+    }
+
+    [data-theme='dark'] .number-input-field {
+        background: rgba(30, 41, 59, 0.8);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme='dark'] .number-btn {
+        color: var(--primary-color);
+    }
+
+    .soap-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MÓVIL - Estilos para modales de detalles (history-detail-modal) */
+@media (max-width: 768px) {
+    /* Overlay con padding para separación */
+    .modal-overlay.history-detail-overlay,
+    .modal-overlay:has(.history-detail-modal) {
+        padding: 1rem !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Modal con márgenes y padding */
+    .modal-overlay .modal-content.history-detail-modal,
+    .modal-overlay .history-detail-modal,
+    .history-detail-modal {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - 2rem) !important;
+        margin: 1rem auto !important;
+        border-radius: 12px !important;
+        padding: 1.5rem !important;
+    }
+    
+    .history-detail-modal .modal-header {
+        padding: 0 !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .history-detail-modal .modal-body {
+        padding: 0 !important;
+    }
+}
+
+/* Media query adicional para móviles más pequeños */
+/* MÓVIL - Estilos para modal principal de expediente médico */
+@media (max-width: 768px) {
+    /* Overlay con padding para separación */
+    .modal-overlay.clinical-overlay,
+    .modal-overlay:has(.clinical-record-container) {
+        padding: 1rem !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Modal con márgenes y padding */
+    .modal-content.clinical-record-container {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - 2rem) !important;
+        height: calc(100vh - 2rem) !important;
+        margin: 1rem auto !important;
+        border-radius: 12px !important;
+        padding: 0 !important;
+    }
+
+    .clinical-sidebar {
+        padding: 0.75rem !important;
+        gap: 0.75rem !important;
+    }
+
+    .patient-profile-mini {
+        padding-bottom: 0.5rem !important;
+    }
+
+    .patient-profile-mini h2 {
+        font-size: 1.1rem !important;
+    }
+
+    .avatar-large {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 1.8rem !important;
+    }
+
+    .breed-tag {
+        font-size: 0.7rem !important;
+        padding: 0.15rem 0.5rem !important;
+    }
+
+    .medical-record-number {
+        font-size: 0.75rem !important;
+        padding: 0.3rem 0.6rem !important;
+    }
+
+    .patient-details-mini {
+        gap: 0.3rem !important;
+    }
+
+    .detail-tag {
+        font-size: 0.7rem !important;
+        padding: 0.2rem 0.5rem !important;
+    }
+
+    .clinical-nav {
+        gap: 0.4rem !important;
+    }
+
+    .clinical-nav button {
+        padding: 0.7rem 0.9rem !important;
+        font-size: 0.85rem !important;
+        min-height: 44px !important;
+    }
+
+    .clinical-nav button svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    .clinical-main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 1rem !important;
+        margin: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+        grid-column: 1 / -1 !important; /* Ocupar toda la columna del grid */
+        height: 100% !important;
+        max-height: 100% !important;
+    }
+    
+    /* Asegurar que todos los elementos hijos ocupen el ancho completo */
+    .clinical-main-content > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    
+    .clinical-main-content .tab-pane {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Cards de vitals en columna única en móvil */
+    .vital-stats-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    /* Asegurar que los botones numéricos estén dentro del input en móvil */
+    .custom-number-input {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        display: block !important;
+    }
+
+    .number-input-field {
+        width: 100% !important;
+        padding-right: 3.5rem !important;
+        padding-left: 0.75rem !important;
+        padding-top: 0.6rem !important;
+        padding-bottom: 0.6rem !important;
+        box-sizing: border-box !important;
+        border: 1px solid var(--glass-border) !important;
+        border-radius: 8px !important;
+        background: var(--white) !important;
+        font-size: 1rem !important;
+        position: relative !important;
+    }
+
+    .number-input-buttons {
+        position: absolute !important;
+        right: 6px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 15 !important;
+        pointer-events: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 3px !important;
+        height: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: auto !important;
+    }
+
+    .number-btn {
+        pointer-events: all !important;
+        width: 20px !important;
+        height: 18px !important;
+        min-width: 20px !important;
+        min-height: 18px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: var(--primary-color) !important;
+        opacity: 0.9 !important;
+        visibility: visible !important;
+        cursor: pointer !important;
+        flex-shrink: 0 !important;
+    }
+
+    .number-btn:hover:not(:disabled) {
+        opacity: 1 !important;
+    }
+
+    .number-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px !important;
+        min-height: 16px !important;
+        stroke: var(--primary-color) !important;
+        fill: none !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        display: block !important;
+    }
+
+    [data-theme='dark'] .number-input-field {
+        background: rgba(30, 41, 59, 0.8) !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    [data-theme='dark'] .number-btn {
+        color: var(--secondary-color) !important;
+    }
+
+    [data-theme='dark'] .number-btn svg {
+        stroke: var(--secondary-color) !important;
+    }
+}

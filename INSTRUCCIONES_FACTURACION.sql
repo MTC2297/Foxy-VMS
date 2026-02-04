@@ -1,0 +1,34 @@
+-- =========================================================
+-- INSTRUCCIONES: Implementación del Sistema de Facturación
+-- =========================================================
+-- 
+-- Este script crea la tabla para almacenar items pendientes de facturación.
+-- Los servicios registrados con precio (vacunas, desparasitación, exámenes, 
+-- procedimientos quirúrgicos) se guardarán automáticamente aquí.
+--
+-- PASOS:
+-- 1. Abre Supabase Dashboard
+-- 2. Ve a SQL Editor
+-- 3. Ejecuta el script: supabase_pending_invoice_items_schema.sql
+-- 4. Verifica que la tabla se haya creado correctamente
+--
+-- ESTRUCTURA:
+-- - pending_invoice_items: Almacena servicios con precio pendientes de facturar
+--   - item_category: 'medication', 'service', 'laboratory_test', 'surgical_procedure'
+--   - source_table: Tabla origen (vaccinations, deworming, laboratory_tests, etc.)
+--   - source_id: ID del registro en la tabla origen
+--   - status: 'pending', 'invoiced', 'cancelled'
+--
+-- FUNCIONAMIENTO:
+-- 1. Cuando se registra un servicio con precio en el expediente médico:
+--    - Se guarda en su tabla correspondiente (vaccinations, deworming, etc.)
+--    - Se crea automáticamente un registro en pending_invoice_items
+-- 2. En el módulo de Facturación:
+--    - Se muestran los items pendientes organizados por categoría
+--    - Se pueden agregar al formulario de facturación
+--    - Al facturar, se marcan como 'invoiced' y se asocian a la factura
+--
+-- NOTAS:
+-- - Los items pendientes se actualizan automáticamente cuando se crean nuevos servicios
+-- - Los items facturados permanecen en la tabla para historial
+-- - Se puede filtrar por status='pending' para ver solo pendientes

@@ -1,0 +1,12 @@
+---
+name: apis
+description: This is a new rule
+---
+
+# Overview
+
+rules:
+  - "No llamar, usar ni configurar APIs externas para envío de correos."
+  - "El envío de correos debe realizarse únicamente mediante configuración SMTP." 
+
+

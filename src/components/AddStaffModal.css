@@ -1,0 +1,462 @@
+/* Estilos del overlay - Asegurar que cubra toda la pantalla incluyendo sidebar */
+.modal-overlay:has(.staff-modal),
+.modal-overlay:has(.staff-form),
+.staff-modal-overlay,
+.modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 10000 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Desktop: padding del overlay */
+@media (min-width: 769px) {
+    .modal-overlay:has(.staff-modal),
+    .modal-overlay:has(.staff-form),
+    .staff-modal-overlay,
+    .modal-overlay {
+        padding: 2rem !important;
+    }
+}
+
+.staff-modal {
+    max-width: 500px !important;
+    max-height: 90vh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 10001 !important;
+    position: relative !important;
+    margin: auto !important;
+}
+
+/* Desktop: asegurar centrado vertical y horizontal */
+@media (min-width: 769px) {
+    .staff-modal {
+        max-width: 500px !important;
+        max-height: calc(100vh - 4rem) !important;
+    }
+}
+
+.staff-modal .modal-header {
+    flex-shrink: 0;
+    margin-bottom: 1.5rem;
+}
+
+.staff-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.5rem;
+    margin-right: -0.5rem;
+}
+
+/* Scrollbar styling for staff form */
+.staff-form::-webkit-scrollbar {
+    width: 6px;
+}
+
+.staff-form::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.staff-form::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+[data-theme='dark'] .staff-form::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.staff-form::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .staff-form::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.staff-photo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.staff-photo-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--primary-color);
+    border: 3px solid var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.staff-photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.staff-initials {
+    font-size: 3rem;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+[data-theme='dark'] .form-group label {
+    color: var(--secondary-color);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text-color);
+    outline: none;
+    transition: var(--transition);
+    box-sizing: border-box;
+}
+
+[data-theme='dark'] .form-group input,
+[data-theme='dark'] .form-group select {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: var(--glass-border);
+    color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(44, 110, 145, 0.1);
+}
+
+.form-group small {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    color: var(--text-color);
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Estilos para campos de contraseña */
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    padding-right: 3rem;
+    width: 100%;
+}
+
+.btn-toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: var(--transition);
+    z-index: 10;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+}
+
+.btn-toggle-password:hover:not(:disabled) {
+    opacity: 1;
+    color: var(--primary-color);
+    background: rgba(44, 110, 145, 0.1);
+}
+
+[data-theme='dark'] .btn-toggle-password {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme='dark'] .btn-toggle-password:hover:not(:disabled) {
+    color: var(--secondary-color);
+    background: rgba(255, 111, 0, 0.1);
+    opacity: 1;
+}
+
+.btn-toggle-password:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.btn-toggle-password i {
+    font-size: 1.1rem;
+}
+
+.permissions-section {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.permissions-section h3 {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+[data-theme='dark'] .permissions-section h3 {
+    color: var(--secondary-color);
+}
+
+.permissions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.perm-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.perm-item:hover {
+    background: rgba(44, 110, 145, 0.05);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(44, 110, 145, 0.1);
+}
+
+.perm-item:has(input:checked) {
+    background: rgba(44, 110, 145, 0.1);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(44, 110, 145, 0.1);
+}
+
+[data-theme='dark'] .perm-item {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: var(--glass-border);
+}
+
+[data-theme='dark'] .perm-item:hover {
+    background: rgba(255, 111, 0, 0.1);
+    border-color: var(--secondary-color);
+}
+
+[data-theme='dark'] .perm-item:has(input:checked) {
+    background: rgba(255, 111, 0, 0.15);
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(255, 111, 0, 0.1);
+}
+
+.perm-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    flex-shrink: 0;
+    margin: 0;
+}
+
+[data-theme='dark'] .perm-item input[type="checkbox"] {
+    accent-color: var(--secondary-color);
+}
+
+.perm-label {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+}
+
+[data-theme='dark'] .perm-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.modal-footer {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.btn-cancel,
+.btn-save {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn-cancel {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-color);
+}
+
+[data-theme='dark'] .btn-cancel {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-save {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-save:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.btn-save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-upload-photo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--primary-color);
+    color: white !important;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.btn-upload-photo:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.btn-upload-photo input {
+    display: none;
+}
+
+[data-theme='dark'] .btn-upload-photo {
+    color: white !important;
+    background: var(--primary-color);
+}
+
+[data-theme='dark'] .btn-upload-photo,
+[data-theme='dark'] .btn-upload-photo * {
+    color: white !important;
+}
+
+/* MÓVIL - Igual que AddProductModal */
+@media (max-width: 768px) {
+    /* Overlay con padding para separación */
+    .modal-overlay:has(.staff-modal),
+    .modal-overlay:has(.staff-form),
+    .modal-overlay {
+        padding: 1rem !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Modal con márgenes y padding */
+    .modal-overlay .modal-content.staff-modal,
+    .modal-overlay .staff-modal,
+    .staff-modal {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - 2rem) !important;
+        margin: 1rem auto !important;
+        border-radius: 12px !important;
+        padding: 1.5rem !important;
+    }
+    
+    .staff-modal .modal-header {
+        padding: 0 !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .staff-form {
+        padding: 0 !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    .staff-modal .modal-footer {
+        padding: 0 !important;
+        margin-top: 1rem !important;
+        padding-top: 1rem !important;
+    }
+    
+    .permissions-grid {
+        grid-template-columns: 1fr !important;
+    }
+}

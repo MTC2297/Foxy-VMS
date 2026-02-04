@@ -1,0 +1,44 @@
+/* =========================================================
+   Estilos para Vaccines Tab
+   ========================================================= */
+
+.vaccine-form {
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.vaccine-form .form-row {
+    margin-top: 1.5rem !important;
+}
+
+.vaccine-form .form-row:first-of-type {
+    margin-top: 0 !important;
+}
+
+.vaccine-form .form-group {
+    margin-top: 1.5rem !important;
+}
+
+.vaccine-form .form-row + .form-group {
+    margin-top: 1.5rem !important;
+}
+
+.vaccine-form .form-group + .form-row {
+    margin-top: 1.5rem !important;
+}
+
+.vaccine-form .form-group:first-of-type {
+    margin-top: 0 !important;
+}
+
+.next-dose-tag {
+    display: inline-block;
+    background: rgba(44, 110, 145, 0.1);
+    color: var(--primary-color);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+}

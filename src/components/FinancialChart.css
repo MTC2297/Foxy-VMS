@@ -1,0 +1,32 @@
+.financial-chart-wrapper {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.financial-chart-wrapper.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animaciones fluidas para el gráfico */
+.financial-chart-wrapper canvas {
+    animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[data-theme='dark'] .financial-chart-wrapper {
+    filter: brightness(1.05);
+}

@@ -1,0 +1,279 @@
+.tenant-selector {
+    position: relative;
+    z-index: 100;
+}
+
+.tenant-selector-loading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.tenant-selector-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.tenant-selector-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+}
+
+.tenant-selector-btn .tenant-name {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tenant-selector-btn i.fi-ts-chevron-down {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.tenant-selector-btn i.fi-ts-chevron-down.open {
+    transform: rotate(180deg);
+}
+
+.tenant-selector-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    z-index: 99;
+}
+
+.tenant-selector-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 300px;
+    max-width: 400px;
+    background: var(--white);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    z-index: 101;
+    overflow: hidden;
+}
+
+/* Estilos para móvil */
+@media (max-width: 768px) {
+    .tenant-selector-dropdown {
+        position: fixed !important;
+        top: auto !important;
+        right: auto !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        bottom: 2rem !important;
+        width: calc(100vw - 2rem) !important;
+        min-width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        max-height: calc(100vh - 4rem) !important;
+        z-index: 10001 !important;
+    }
+}
+
+[data-theme='dark'] .tenant-selector-dropdown {
+    background: var(--bg-color);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.tenant-selector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.tenant-selector-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.tenant-selector-close {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.tenant-selector-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] .tenant-selector-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tenant-selector-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+
+.tenant-selector-item {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+    color: var(--text-color);
+}
+
+.tenant-selector-item:hover {
+    background: rgba(44, 110, 145, 0.1);
+}
+
+.tenant-selector-item.active {
+    background: rgba(44, 110, 145, 0.15);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+[data-theme='dark'] .tenant-selector-item:hover {
+    background: rgba(255, 111, 0, 0.1);
+}
+
+[data-theme='dark'] .tenant-selector-item.active {
+    background: rgba(255, 111, 0, 0.15);
+    color: var(--secondary-color);
+}
+
+.tenant-selector-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.tenant-selector-item-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.tenant-selector-item-business {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.tenant-selector-item i.fi-ts-check {
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+[data-theme='dark'] .tenant-selector-item i.fi-ts-check {
+    color: var(--secondary-color);
+}
+
+.tenant-selector-create {
+    padding: 1rem;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(44, 110, 145, 0.03);
+}
+
+[data-theme='dark'] .tenant-selector-create {
+    background: rgba(255, 111, 0, 0.05);
+}
+
+.tenant-selector-create form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tenant-selector-create input {
+    flex: 1;
+    padding: 0.6rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+[data-theme='dark'] .tenant-selector-create input {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.tenant-selector-create input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(44, 110, 145, 0.1);
+}
+
+[data-theme='dark'] .tenant-selector-create input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.1);
+}
+
+.tenant-selector-create-btn {
+    padding: 0.6rem 1rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.tenant-selector-create-btn:hover:not(:disabled) {
+    background: #1a4d6a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+}
+
+.tenant-selector-create-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+[data-theme='dark'] .tenant-selector-create-btn {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%);
+}
+
+[data-theme='dark'] .tenant-selector-create-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #e65100 0%, var(--secondary-color) 100%);
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+}

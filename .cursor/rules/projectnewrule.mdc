@@ -1,0 +1,314 @@
+---
+name: projectnewrule
+description: This is a new rule
+---
+
+# Overview
+
+Insert overview text here. The agent will only see this should they choose to apply the rule.
+# =========================
+# 🦊 Foxy VMS — CURSOR RULES (RULES LITE)
+# Copiar y pegar si quieres una versión corta
+# =========================
+
+1) NO reescribir ni eliminar código funcional. Solo cambios mínimos e incrementales.
+2) Prohibido renombrar: componentes exportados, props públicas, rutas, clases CSS contractuales, data-testid, aria-*.
+3) Prohibido introducir console.* en producción. Usar logger centralizado.
+4) Prohibido eslint-disable para react-hooks/exhaustive-deps. Corregir dependencias correctamente.
+5) Todo cambio de UI debe contemplar: modo claro + modo oscuro + móvil (sin scroll lateral).
+6) Modo oscuro: fondo único coherente en TODO (cards/modals/menus/etc). Nada con fondos distintos.
+7) Modals: grandes, con presencia (backdrop + animación), botón cerrar “burbuja” arriba derecha fuera.
+8) Modals: botones centrados; Guardar izquierda, Cancelar derecha; texto centrado.
+9) Botones de acción: icono libre SIN caja; claro azul (#2C6E91), oscuro naranja (#FF6F00). Excepción: header actions.
+10) CRUD en cualquier módulo: siempre toast arriba derecha (verde éxito / rojo error), diseño Foxy (fondo #F5F5F5, texto #333333).
+
+# =========================
+# 🦊 Foxy VMS — CURSOR RULES (FULL CONTRACT v1.0)
+# Copiar y pegar si quieres el contrato completo
+# =========================
+
+## 0 Mandatorios (Reglas de oro)
+- Prioridad máxima: mantener estabilidad. Si algo ya funciona, NO lo reescribas.
+- Realiza refactor solo incremental y con cambios mínimos, sin alterar APIs públicas.
+- No eliminar: clases CSS existentes, data-testid, rutas, nombres de componentes exportados, props públicas, lógica funcional.
+- No mover archivos ni reorganizar carpetas salvo que la tarea lo exija explícitamente.
+- No introducir: console.log/warn/error (usar logger), ni eslint-disable para hooks deps (corregir raíz).
+
+## 1 Reglas Inmutables (NO tocar sin permiso explícito)
+### 1.1 No renombrar
+- Componentes React exportados (default o named).
+- Props públicas de componentes compartidos.
+- Rutas y query params.
+- Clases CSS usadas por layout o testing.
+- data-testid, aria-label, aria-describedby, roles existentes.
+
+### 1.2 No eliminar
+- Manejo de errores existente (salvo migración controlada a handler central).
+- Lógica de negocio ya validada.
+- Tokens/variables de tema y estilos globales.
+
+### 1.3 No introducir
+- console.* (excepto logger.error interno si el logger lo usa).
+- eslint-disable-next-line react-hooks/exhaustive-deps.
+- Patrones duplicados de toasts, error handling o styling ad-hoc por módulo.
+
+## 2 Identidad Visual (Modo Claro)
+### Paleta fija
+- Primario (azul): #2C6E91
+- Secundario (naranja): #FF6F00
+- Tipografía: #333333
+- Fondo: #F5F5F5
+
+Reglas:
+- No introducir nuevos colores fuera de esta paleta sin aprobación.
+- Tipografía en modo claro debe respetar #333333 (salvo estados de alerta y elementos puntuales).
+
+## 3 Modo Oscuro (Regla estricta)
+- Regla absoluta: TODO elemento (cards, modals, menus, dropdowns, contenedores) debe usar el MISMO fondo oscuro del tema.
+- Prohibido: fondos diferentes dentro del modo oscuro (sin excepciones visuales).
+- Títulos de cards: SIEMPRE mantienen el color primario.
+- Acciones principales en modo oscuro: naranja (#FF6F00).
+- Sidebar:
+  - default: fondo transparente
+  - seleccionado: degradado de secundario → primario
+
+### Mobile mandatorio
+- Navegación móvil: solo click y scroll vertical.
+- Prohibido desplazamiento lateral: evitar overflow-x; layout debe colapsar a vertical.
+- Componentes horizontales deben adaptarse (wrap/stack) para pantallas pequeñas.
+
+## 4 Modals (presencia y foco)
+- Los modals deben ocupar un espacio amplio para enfocar al usuario.
+- Al abrir: animación suave (opacity + scale) y backdrop visible.
+- Deben ser legibles en móvil y sin overflow lateral.
+
+## 5 Botones Guardar/Cancelar en TODOS los modals
+Reglas inmutables:
+- Deben estar centrados en el footer del modal.
+- Orden: Guardar (izquierda), Cancelar (derecha).
+- Texto centrado dentro del botón.
+- No usar flex-direction: column para el contenedor de acciones en desktop.
+
+## 6 Botón Cerrar Modal (burbuja)
+- Posición: esquina superior derecha, ligeramente por fuera del modal (burbuja).
+- Forma: círculo.
+- Icono X: negro por defecto.
+- Hover: fondo naranja (#FF6F00) + X blanca.
+- Accesibilidad: aria-label="Cerrar" y focus visible.
+
+## 7 Botones de acción (icono libre)
+Regla estricta:
+- Todos los action buttons son SOLO icono sin caja/círculo/fondo.
+- Modo claro: iconos en azul (#2C6E91).
+- Modo oscuro: iconos en naranja (#FF6F00).
+
+Excepción:
+- Header actions de módulos pueden ir en “caja/botón”.
+- En móvil: header actions se apilan verticalmente si no cabe horizontal.
+
+## 8 Dropdowns (sin default de iOS)
+- Dropdowns (fechas, horas, pacientes, dueños, staff) deben mantener el diseño Foxy VMS.
+- Evitar default iOS: usar componente select/combobox custom y accesible.
+
+## 9 Toasts / Banners de Notificación (obligatorio)
+- Cada acción de guardar/editar/eliminar o cualquier operación async relevante debe mostrar toast.
+- Ubicación: esquina superior derecha.
+- Estilo:
+  - Fondo: #F5F5F5
+  - Tipografía: #333333
+  - Bordes redondeados
+  - Éxito: borde verde
+  - Error: borde rojo
+- Implementación: usar servicio/provider central (no duplicar lógica por componente).
+
+## 10 Multi-tenant (veterinarias independientes)
+- Cada veterinaria (tenant) es independiente:
+  - Sus pacientes, staff, inventario, servicios, citas, etc NO pueden aparecer en otro tenant.
+- Prohibido hacer queries sin filtro de tenant_id en módulos tenant-scoped.
+
+## 11 Expediente global único por provincia (regla dura)
+- El número de expediente es globalmente único por mascota y ligado a provincia de registro.
+- Formato: {provincia}-{0000}-{0001} ej: 1-0000-0001
+- Provincias:
+  1 San José
+  2 Alajuela
+  3 Cartago
+  4 Heredia
+  5 Guanacaste
+  6 Puntarenas
+  7 Limón
+- Contador independiente por provincia (incremental).
+- Solo se repite el prefijo de provincia; la serie incremental por provincia no se duplica.
+
+## 12 Borrado de mascota sin borrar expediente
+- Una veterinaria puede borrar perfil local (tenant) de una mascota.
+- El expediente histórico global NO se elimina nunca.
+- Implementación preferida: soft delete tenant-scoped + preservación de historial global.
+
+## 13 Documento “Expediente” (PDF y DOCX) — núcleo del sistema
+En Pacientes > Antecedentes:
+- Bajo alertas médicas rápidas y en Resumen General debe existir:
+  - botón descargar PDF y DOCX
+  - documento se actualiza con cada SOAP, vacuna, desparasitación, examen y procedimiento guardado.
+- Nombre fijo: “Expediente”.
+- Debe respetar SIEMPRE la plantilla PDF proporcionada.
+- No cambiar layout ni estructura de la plantilla sin aprobación.
+
+## 14 Facturación de medicamentos (caja vs unidad) + cálculo automático
+- Cobro por caja o por unidad.
+- Si precio unitario no está definido:
+  - precio_unitario = precio_caja / unidades_por_caja
+  - total = unidades_vendidas * precio_unitario
+
+### Cálculo automático de unidades a dispensar (regla de negocio)
+Inputs:
+- dosis (tabletas por toma)
+- frecuencia (veces/día o cada X horas)
+- duración (días)
+Salida:
+- total_tabletas = dosis * tomas_por_día * duración_en_días
+- Convertir a cajas + unidades sueltas:
+  - cajas = floor(total_tabletas / unidades_por_caja)
+  - sueltas = total_tabletas % unidades_por_caja
+Debe soportar frecuencias típicas: cada 24/12/8/6 hrs, 1x día, 2x día, 3x día, etc.
+La lógica debe tener tests unitarios y no romperse con cambios UI.
+
+## 15 Vista de lista (paginación y orden)
+- Listas muestran 10 elementos por página (siempre).
+- Elemento #11 va a la página siguiente.
+- Orden: más reciente → más antiguo siempre.
+
+## 16 React Hooks y Estado
+- useEffect: incluir todas las dependencias reales.
+- Prohibido: eslint-disable hooks deps.
+- Si una dependencia no debe disparar el efecto, usar useRef / useCallback / memoización.
+- Componentes con estado complejo: preferir useReducer y extraer lógica a hooks.
+
+## 17 Logging (obligatorio)
+- Implementar logger centralizado y reemplazar console.*.
+- Regla de reemplazo:
+  - console.log -> logger.debug (o logger.info)
+  - console.warn -> logger.warn
+  - console.error -> logger.error
+
+## 18 Manejo de errores (centralizado)
+- Estándar: errorHandler central para mensajes consistentes.
+- UX: mostrar toast de error en fallos async y no silenciar errores.
+
+## 19 Acceso a datos (wrapper seguro)
+- Evitar duplicación de lógica de “tabla/columna no existe”.
+- Preferir wrapper safe query que normalice errores y retorne fallback coherente.
+- Prohibido select('*') en listas grandes; usar selects específicos y paginación.
+
+## 20 Imágenes
+- No guardar/usar imágenes sin compresión/validación.
+- Centralizar util de compresión. Aplicar antes de PDFs o persistencia.
+
+## 21 Estados de carga/error/empty en UI
+- Operaciones async deben tener:
+  - loading UI consistente
+  - error UI/toast consistente
+  - empty state consistente
+
+## 22 “Candados” anti-regresión (obligatorio cuando sea necesario)
+### 22.1 Bloques protegidos
+Si se requiere proteger una sección crítica, usar:
+- // CURSOR:PROTECTED-START
+- // CURSOR:PROTECTED-END
+Cursor NO debe editar dentro de estos marcadores.
+
+### 22.2 Componentes base recomendados (no reinventar estilos)
+- Modal / ModalHeader / ModalFooter
+- Button (primary/secondary/icon-only)
+- ToastProvider / useToast
+- Select/Combobox (custom, no iOS default)
+Al hacer cambios: reutilizar estos componentes, no crear variantes ad-hoc por módulo.
+
+## 23 Checklist obligatorio antes de finalizar cambios
+- ¿Modo claro + oscuro + móvil sin scroll lateral?
+- ¿Guardar/Cancelar centrados y en orden correcto?
+- ¿Cerrar modal burbuja con hover correcto?
+- ¿Iconos de acción libres (sin caja), colores correctos por tema?
+- ¿Toast de éxito/error arriba derecha en CRUD?
+- ¿Sin console.* y sin eslint-disable deps?
+- ¿Listas: 10 por página y orden reciente→antiguo?
+- ¿Multi-tenant respetado (filtro tenant_id)?
+- ¿Expediente global por provincia y no eliminable?
+- ¿Lógica de medicamentos con conversiones correctas y tests?
+
+# =========================
+# FIN DE CURSOR RULES
+# =========================
+
+# =========================
+# ADDON: Tailwind + UI System + Modals Standard (Foxy VMS)
+# =========================
+
+## A Tailwind obligatorio (sin colores arbitrarios)
+- Usar Tailwind como fuente de verdad para estilos.
+- Prohibido usar hex directo en className (ej: text-[#...] bg-[#...]) salvo casos EXCEPCIONALES y documentados.
+- Todos los colores deben venir de tokens en tailwind.config (theme.extend.colors).
+- dark mode debe implementarse con `dark:` y `darkMode: 'class'` (o el método actual del proyecto), sin hacks por componente.
+
+## B Tokens visuales Foxy (claro/oscuro) deben vivir en UN SOLO lugar
+- Si no existen, crearlos en tailwind.config:
+  - foxy.primary = #2C6E91
+  - foxy.secondary = #FF6F00
+  - foxy.text = #333333
+  - foxy.bg = #F5F5F5
+  - foxy.darkBg = (UN SOLO TONO oscuro, usar siempre el mismo)
+- Regla estricta modo oscuro: NO crear fondos alternos en dark. Todo debe usar el mismo `foxy.darkBg`.
+
+## C No repetir “cascarón” de modals: usar ModalShell estándar
+- Cada módulo puede tener su propio contenido del modal, PERO:
+  - Todo modal debe renderizarse dentro de un componente base (ej: <FoxyModalShell />) que garantiza:
+    1) Tamaño amplio (presencia)
+    2) Animación + backdrop
+    3) Botón cerrar burbuja (arriba derecha por fuera)
+    4) Footer estándar con acciones centradas: Guardar izquierda / Cancelar derecha
+    5) Soporte móvil sin overflow lateral
+- Prohibido duplicar estilos de modal por módulo. El módulo SOLO define contenido y handlers.
+
+## D Botón Cerrar Modal (burbuja) - contrato
+- Debe estar arriba derecha, ligeramente fuera del modal.
+- Círculo + icono X negro.
+- Hover: fondo #FF6F00 y X blanca.
+- Debe tener aria-label="Cerrar" y focus visible.
+
+## E Acciones dentro de modals - contrato
+- Footer centrado.
+- Orden fijo: Guardar izquierda, Cancelar derecha.
+- Texto centrado dentro de cada botón.
+- Desktop: en fila. Mobile: si no cabe, apilar sin romper orden (Guardar primero).
+
+## F Action buttons “icono libre” - contrato
+- Prohibido encerrar iconos de acción en círculos o cajas (incluye tenant card actions).
+- Claro: iconos en foxy.primary (#2C6E91).
+- Oscuro: iconos en foxy.secondary (#FF6F00).
+- Única excepción: header actions de módulos pueden ser botones “con caja”.
+
+## G Dropdowns - contrato
+- Prohibido usar dropdown nativo iOS por defecto para fechas/horas/pacientes/dueños/staff.
+- Debe usarse un componente custom (select/combobox) con estilo Foxy y accesibilidad.
+
+## H Toasts obligatorios en CRUD
+- Toda acción (guardar/editar/eliminar/operaciones async) debe mostrar toast:
+  - top-right
+  - fondo foxy.bg (#F5F5F5) y texto foxy.text (#333333)
+  - éxito: borde verde, error: borde rojo
+  - border-radius consistente
+- Prohibido duplicar lógica: usar un único ToastProvider/ToastService.
+
+## I Mobile - sin scroll lateral
+- Prohibido overflow-x en móvil.
+- Layouts horizontales deben colapsar a vertical.
+- Header actions en móvil: vertical por defecto si no cabe.
+
+## J Multi-tenant y Supabase
+- Toda query tenant-scoped debe filtrar por tenant_id siempre.
+- Prohibido retornar datos de otros tenants.
+- Si se sospecha falta de filtro o RLS insuficiente, priorizar corrección antes de features UI.
+
+# =========================
+# FIN ADDON
+# =========================

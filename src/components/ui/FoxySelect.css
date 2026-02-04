@@ -1,0 +1,172 @@
+.foxy-select {
+    position: relative;
+    z-index: inherit;
+}
+
+.foxy-select.full {
+    width: 100%;
+}
+
+.foxy-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.foxy-select.compact .foxy-select-trigger {
+    padding: 0.55rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+}
+
+.foxy-select-trigger:hover {
+    border-color: rgba(44, 110, 145, 0.25);
+    transform: translateY(-1px);
+}
+
+[data-theme='dark'] .foxy-select-trigger:hover {
+    border-color: rgba(255, 111, 0, 0.25);
+}
+
+.foxy-select-trigger:focus {
+    outline: none;
+}
+
+.foxy-select-value.placeholder {
+    opacity: 0.65;
+}
+
+.foxy-select-chevron {
+    opacity: 0.75;
+    transform: translateY(-1px);
+    transition: var(--transition);
+}
+
+.foxy-select-chevron.open {
+    transform: rotate(180deg) translateY(1px);
+}
+
+.foxy-select-popover {
+    position: absolute;
+    z-index: 999999 !important;
+    width: 100%;
+    min-width: 200px;
+    margin-top: 0.45rem;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--white);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+[data-theme='dark'] .foxy-select-popover {
+    background: #1E293B;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.foxy-select-options {
+    max-height: 280px;
+    overflow: auto;
+    padding: 0.4rem;
+}
+
+.foxy-select-option {
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-color);
+    padding: 0.75rem 0.8rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.foxy-select-option.disabled-opt {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+.foxy-select-option.disabled-opt .opt-main {
+    color: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'] .foxy-select-option.disabled-opt .opt-main {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.foxy-select-option.disabled-opt:hover,
+.foxy-select-option.disabled-opt.active {
+    background: transparent;
+    border-color: transparent;
+    transform: none;
+}
+
+.foxy-select-hint {
+    margin-top: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ff4444;
+    opacity: 0.95;
+}
+
+.foxy-select.compact .foxy-select-option {
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+}
+
+.foxy-select-option:hover,
+.foxy-select-option.active {
+    background: rgba(44, 110, 145, 0.08);
+    border-color: rgba(44, 110, 145, 0.12);
+}
+
+[data-theme='dark'] .foxy-select-option:hover,
+[data-theme='dark'] .foxy-select-option.active {
+    background: rgba(255, 111, 0, 0.12);
+    border-color: rgba(255, 111, 0, 0.14);
+}
+
+.foxy-select-option.selected {
+    background: rgba(44, 110, 145, 0.14);
+    border-color: rgba(44, 110, 145, 0.18);
+    font-weight: 800;
+}
+
+[data-theme='dark'] .foxy-select-option.selected {
+    background: rgba(255, 111, 0, 0.18);
+    border-color: rgba(255, 111, 0, 0.22);
+}
+
+.opt-main {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.opt-sub {
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    font-weight: 600;
+}
+
+.foxy-select.disabled .foxy-select-trigger {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+

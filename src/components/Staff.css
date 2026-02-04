@@ -1,0 +1,357 @@
+.staff-container {
+    animation: fadeIn 0.5s ease;
+    will-change: transform, opacity;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 768px) {
+    .staff-container {
+        height: 100vh !important;
+        min-height: 100vh !important;
+        max-height: 100vh !important;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .staff-container .module-header {
+        flex-shrink: 0;
+        padding: 1rem !important;
+    }
+    
+    .staff-grid {
+        flex: 1;
+        min-height: 0;
+        padding-bottom: 1rem;
+    }
+}
+
+.staff-container.animation-complete {
+    will-change: auto;
+}
+
+.staff-container .btn-secondary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    padding: 10px 20px !important;
+}
+
+.staff-container .btn-secondary svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    stroke: currentColor !important;
+    flex-shrink: 0 !important;
+}
+
+.staff-container .btn-secondary i {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    line-height: 1 !important;
+}
+
+.staff-container .btn-secondary i.fi::before {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: 1em !important;
+    line-height: 1 !important;
+}
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.staff-card {
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    will-change: transform;
+}
+
+.staff-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.staff-card:not(:hover) {
+    will-change: auto;
+}
+
+.delete-btn-corner {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #ff4444;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    z-index: 10;
+}
+
+.delete-btn-corner:hover {
+    background: #ff4444;
+    color: #FFFFFF !important;
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(255, 68, 68, 0.4);
+}
+
+/* Modo oscuro: botón de eliminar con fondo transparente */
+[data-theme='dark'] .delete-btn-corner {
+    background: transparent;
+    border: none;
+    color: #ff4444;
+    opacity: 0.8;
+}
+
+[data-theme='dark'] .delete-btn-corner:hover {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
+}
+
+@keyframes fluidGradientTransition {
+    0% {
+        background: rgba(255, 111, 0, 0.15);
+        color: white;
+    }
+    10% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.4) 0%, rgba(255, 111, 0, 0.2) 100%);
+        color: white;
+    }
+    25% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.7) 0%, rgba(255, 111, 0, 0.3) 100%);
+        color: white;
+    }
+    40% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.9) 0%, rgba(44, 110, 145, 0.2) 100%);
+        color: white;
+    }
+    55% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.5) 100%);
+        color: white;
+    }
+    70% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.75) 100%);
+        color: white;
+    }
+    85% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.9) 100%);
+        color: white;
+    }
+    100% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%);
+        color: white;
+    }
+}
+
+.staff-header {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.staff-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    overflow: hidden;
+    /* CRITICAL FIX */
+    border: 2px solid white;
+    box-shadow: var(--glass-shadow);
+    position: relative;
+    z-index: 2;
+}
+
+.staff-avatar .staff-img {
+    border-radius: 50%;
+}
+
+[data-theme='dark'] .staff-avatar {
+    border: 2px solid transparent;
+    position: relative;
+}
+
+[data-theme='dark'] .staff-avatar-container {
+    position: relative;
+}
+
+[data-theme='dark'] .staff-avatar-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%);
+    z-index: 0;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+[data-theme='dark'] .staff-avatar-container::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.staff-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* CRITICAL FIX */
+    display: block;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+}
+
+.staff-avatar-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    min-height: 80px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-indicator {
+    display: none;
+}
+
+.staff-info h3 {
+    font-size: 1.3rem;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.role-tag {
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    background: rgba(44, 110, 145, 0.1);
+    color: var(--primary-color);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.specialty {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    opacity: 0.8;
+}
+
+.email {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    opacity: 0.7;
+    margin-bottom: 1.5rem;
+}
+
+.staff-actions {
+    display: flex;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.edit-btn,
+.perm-btn {
+    flex: 1;
+    padding: 0.6rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.edit-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.perm-btn {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.perm-btn:hover {
+    background: rgba(44, 110, 145, 0.05);
+}
+
+[data-theme='dark'] .edit-btn {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3) !important;
+}
+
+[data-theme='dark'] .edit-btn:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    box-shadow: 0 6px 16px rgba(255, 111, 0, 0.4) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+[data-theme='dark'] .perm-btn {
+    background: rgba(255, 111, 0, 0.1) !important;
+    border-color: rgba(255, 111, 0, 0.3) !important;
+    color: var(--secondary-color) !important;
+}
+
+[data-theme='dark'] .perm-btn:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    border-color: var(--secondary-color) !important;
+    color: white !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}

@@ -1,0 +1,459 @@
+.invoice-modal {
+    max-width: 800px !important;
+    max-height: 90vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+/* ---------------------------------------------------------
+   Fix: dropdowns (FoxySelect/FoxyCombobox) dentro de contenedores
+   con blur (foxy-glass) pueden quedar "detrás" por stacking contexts.
+   Elevamos el bloque que contiene un popover abierto.
+--------------------------------------------------------- */
+.invoice-modal .items-selector-section,
+.invoice-modal .invoice-bottom-grid {
+    position: relative;
+    z-index: 1;
+}
+
+/* Si hay un dropdown abierto en la sección, tráela al frente */
+.invoice-modal .items-selector-section:has(.foxy-select-popover),
+.invoice-modal .items-selector-section:has(.foxy-combobox-popover) {
+    z-index: 50;
+}
+
+.invoice-modal .invoice-bottom-grid:has(.foxy-select-popover),
+.invoice-modal .invoice-bottom-grid:has(.foxy-combobox-popover) {
+    z-index: 50;
+}
+
+/* Asegurar que modal-footer tenga z-index cuando tiene dropdown */
+.invoice-modal .modal-footer:has(.foxy-select-popover),
+.invoice-modal .modal-footer:has(.foxy-combobox-popover) {
+    position: relative;
+    z-index: 100;
+}
+
+/* Asegurar que el popover siempre quede arriba dentro del modal */
+.invoice-modal .foxy-select:has(.foxy-select-popover),
+.invoice-modal .foxy-combobox:has(.foxy-combobox-popover) {
+    position: relative;
+    z-index: 60;
+}
+
+.invoice-modal .foxy-select-popover,
+.invoice-modal .foxy-combobox-popover {
+    z-index: 999999 !important;
+}
+
+/* Asegurar que el popover del dropdown en modal-footer se abra correctamente */
+.invoice-modal .modal-footer .foxy-select-popover,
+.invoice-modal .modal-footer .foxy-combobox-popover {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-top: 0.5rem !important;
+    z-index: 999999 !important;
+}
+
+.invoice-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.5rem;
+    min-height: 0;
+}
+
+/* Scrollbar personalizado para el modal */
+.invoice-form::-webkit-scrollbar {
+    width: 8px;
+}
+
+.invoice-form::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+.invoice-form::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.invoice-form::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+.items-selector-section {
+    padding: 1.5rem;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+}
+
+.items-selector-section h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.item-type-selector {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.3rem;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.type-selector-btn {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.type-selector-btn:hover {
+    background: rgba(44, 110, 145, 0.1);
+}
+
+.type-selector-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+[data-theme='dark'] .type-selector-btn.active {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: #000;
+}
+
+[data-theme='dark'] .item-type-selector {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.item-input-row {
+    display: grid;
+    grid-template-columns: 2fr 80px 100px;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.btn-add-item {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+[data-theme='dark'] .btn-add-item {
+    color: #000000;
+}
+
+.selected-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.invoice-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.btn-remove-item {
+    background: transparent;
+    border: none;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: #c62828;
+    transition: all 0.3s ease;
+}
+
+.btn-remove-item:hover {
+    transform: scale(1.15);
+}
+
+.btn-remove-item svg {
+    width: 18px;
+    height: 18px;
+    stroke: #c62828;
+}
+
+.btn-remove-item:hover svg {
+    stroke: #d32f2f;
+}
+
+.invoice-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+}
+
+.payment-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.payment-notes textarea {
+    width: 100%;
+    height: 80px;
+    padding: 0.8rem;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    resize: none;
+}
+
+.totals-section {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.grand-total {
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.btn-save-invoice {
+    flex: 2;
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] .btn-save-invoice {
+    color: #000000;
+    box-shadow: 0 5px 15px rgba(255, 111, 0, 0.3);
+}
+
+.btn-save-invoice:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+[data-theme='dark'] .payment-notes textarea {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: var(--glass-border);
+}
+
+[data-theme='dark'] .invoice-item-row {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Botones de método de pago */
+.payment-method-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.75rem !important;
+    margin-top: 0.5rem !important;
+    width: 100% !important;
+}
+
+.payment-method-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    padding: 1rem 0.75rem !important;
+    border: 2px solid var(--glass-border) !important;
+    border-radius: 10px !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    color: var(--text-color) !important;
+    cursor: pointer !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    transition: var(--transition) !important;
+    text-align: center !important;
+    min-height: 80px !important;
+}
+
+.payment-method-btn i {
+    font-size: 1.5rem !important;
+    opacity: 0.7 !important;
+    display: block !important;
+}
+
+.payment-method-btn span {
+    display: block !important;
+    font-size: 0.85rem !important;
+}
+
+.payment-method-btn:hover {
+    background: rgba(44, 110, 145, 0.1) !important;
+    border-color: var(--primary-color) !important;
+    transform: translateY(-2px) !important;
+}
+
+.payment-method-btn.active {
+    background: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3) !important;
+}
+
+.payment-method-btn.active i {
+    opacity: 1 !important;
+}
+
+[data-theme='dark'] .payment-method-btn {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: var(--glass-border) !important;
+}
+
+[data-theme='dark'] .payment-method-btn.active {
+    background: var(--secondary-color) !important;
+    color: #000 !important;
+    border-color: var(--secondary-color) !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3) !important;
+}
+
+[data-theme='dark'] .payment-method-btn:hover {
+    background: rgba(255, 111, 0, 0.1) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+/* Modal footer styles */
+.modal-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Modal footer styles */
+.modal-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    position: relative;
+}
+
+/* Asegurar que modal-footer tenga z-index cuando tiene dropdown */
+.invoice-modal .modal-footer:has(.foxy-select-popover),
+.invoice-modal .modal-footer:has(.foxy-combobox-popover) {
+    z-index: 100;
+}
+
+/* Asegurar que el popover del dropdown en modal-footer se abra correctamente */
+.invoice-modal .modal-footer .foxy-select-popover,
+.invoice-modal .modal-footer .foxy-combobox-popover {
+    z-index: 999999 !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-top: 0.5rem !important;
+}
+
+/* MÓVIL - Agregar separación en los bordes */
+@media (max-width: 768px) {
+    /* Overlay con padding para separación */
+    .modal-overlay:has(.invoice-modal),
+    .modal-overlay {
+        padding: 1rem !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Modal con márgenes y padding */
+    .modal-overlay .modal-content.invoice-modal,
+    .modal-overlay .invoice-modal,
+    .invoice-modal {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: 0 !important;
+        max-height: calc(100vh - 2rem) !important;
+        margin: 1rem auto !important;
+        border-radius: 12px !important;
+        padding: 1.5rem !important;
+    }
+    
+    .invoice-modal .modal-header {
+        padding: 0 !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .invoice-form {
+        padding: 0 !important;
+        padding-right: 0.5rem !important;
+    }
+    
+    .invoice-modal .modal-footer {
+        padding: 0 !important;
+        margin-top: 1rem !important;
+        padding-top: 1rem !important;
+    }
+    
+    .invoice-bottom-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .item-input-row {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+    }
+    
+    .payment-method-buttons {
+        grid-template-columns: 1fr !important;
+    }
+}

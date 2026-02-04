@@ -1,0 +1,159 @@
+/* ModalShell — Contrato unificado Foxy VMS */
+
+.modal-shell-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  width: 100vw;
+  height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+  animation: modalShellOverlayIn 0.25s ease-out;
+}
+
+@keyframes modalShellOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-shell-content {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100vh - 2rem);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: modalShellContentIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalShellContentIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-shell-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem 1rem;
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.modal-shell-title {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botón cerrar burbuja: círculo, fuera del modal, hover naranja */
+.modal-shell-close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--white);
+  color: #333;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.modal-shell-close:hover {
+  background: #FF6F00;
+  color: white;
+}
+
+.modal-shell-close:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+[data-theme='dark'] .modal-shell-close {
+  background: rgba(30, 41, 59, 0.95);
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .modal-shell-close:hover {
+  background: #FF6F00;
+  color: white;
+}
+
+.modal-shell-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem 2rem 1.5rem;
+}
+
+.modal-shell-footer {
+  flex-shrink: 0;
+  padding: 1rem 2rem 1.5rem;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Móvil: sin scroll lateral */
+@media (max-width: 768px) {
+  .modal-shell-overlay {
+    padding: 0.75rem;
+  }
+
+  .modal-shell-content {
+    max-height: calc(100vh - 1.5rem);
+    max-width: 100%;
+  }
+
+  .modal-shell-header {
+    padding: 1rem 1.25rem 0.75rem;
+  }
+
+  .modal-shell-close {
+    top: -8px;
+    right: -8px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.5rem;
+  }
+
+  .modal-shell-body {
+    padding: 1rem 1.25rem 1rem;
+  }
+
+  .modal-shell-footer {
+    padding: 1rem 1.25rem;
+  }
+}

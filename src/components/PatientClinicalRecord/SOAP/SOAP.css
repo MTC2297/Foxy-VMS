@@ -1,0 +1,243 @@
+/* =========================================================
+   Estilos para SOAP Tab
+   ========================================================= */
+
+/* SOAP Form */
+.soap-form {
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.soap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+/* Forzar que todos los form-row en el formulario SOAP sean verticales */
+.soap-form .form-row,
+.soap-grid .form-row,
+.soap-legal-section .form-row,
+.soap-grid .form-row[style*="grid-template-columns"],
+.soap-legal-section .form-row[style*="grid-template-columns"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+}
+
+/* Estilos para inputs dentro de form-group en formularios SOAP */
+.soap-form .form-group input,
+.soap-form .form-group input[type="text"],
+.soap-form .form-group input[type="number"],
+.soap-form .form-group input[type="date"],
+.soap-form .form-group input[type="time"],
+.soap-form .form-group textarea,
+.soap-form .form-group select {
+    width: 100% !important;
+    background: var(--white) !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 0.8rem 1rem !important;
+    border-radius: 10px !important;
+    color: var(--text-color) !important;
+    outline: none !important;
+    font-family: inherit !important;
+}
+
+[data-theme='dark'] .soap-form .form-group input,
+[data-theme='dark'] .soap-form .form-group input[type="text"],
+[data-theme='dark'] .soap-form .form-group input[type="number"],
+[data-theme='dark'] .soap-form .form-group input[type="date"],
+[data-theme='dark'] .soap-form .form-group input[type="time"],
+[data-theme='dark'] .soap-form .form-group textarea,
+[data-theme='dark'] .soap-form .form-group select {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+.soap-form .form-group input::placeholder,
+.soap-form .form-group textarea::placeholder {
+    color: #999;
+}
+
+[data-theme='dark'] .soap-form .form-group input::placeholder,
+[data-theme='dark'] .soap-form .form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.soap-form .form-group textarea {
+    min-height: 120px;
+    resize: none;
+}
+
+.soap-form .form-group select {
+    cursor: pointer;
+}
+
+.soap-form .form-group select option {
+    background: var(--white);
+    color: var(--text-color);
+}
+
+[data-theme='dark'] .soap-form .form-group select option {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.soap-form textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    border-radius: 12px;
+    color: var(--text-color);
+    font-family: inherit;
+    resize: none;
+    outline: none;
+}
+
+[data-theme='dark'] .soap-form textarea {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+.soap-form textarea::placeholder {
+    color: #999;
+}
+
+[data-theme='dark'] .soap-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.soap-form input {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    color: var(--text-color);
+    outline: none;
+    font-family: inherit;
+}
+
+.soap-form input::placeholder {
+    color: #999;
+}
+
+[data-theme='dark'] .soap-form input,
+[data-theme='dark'] .soap-form input[type="text"],
+[data-theme='dark'] .soap-form input[type="number"],
+[data-theme='dark'] .soap-form input[type="date"],
+[data-theme='dark'] .soap-form input[type="time"] {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme='dark'] .soap-form input::placeholder,
+[data-theme='dark'] .soap-form input[type="text"]::placeholder,
+[data-theme='dark'] .soap-form input[type="number"]::placeholder,
+[data-theme='dark'] .soap-form input[type="date"]::placeholder,
+[data-theme='dark'] .soap-form input[type="time"]::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.soap-form select {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    color: var(--text-color);
+    outline: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+[data-theme='dark'] .soap-form select {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+.soap-form select option {
+    background: var(--white);
+    color: var(--text-color);
+}
+
+[data-theme='dark'] .soap-form select option {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Sección legal SOAP */
+.soap-legal-section {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.soap-legal-section h4 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.soap-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+}
+
+.soap-line {
+    padding: 0.5rem 0;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.soap-line strong {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+/* Botón guardar SOAP */
+.btn-save-soap {
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 111, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-save-soap:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(255, 111, 0, 0.3);
+}
+
+[data-theme='dark'] .btn-save-soap {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%) !important;
+    box-shadow: 0 10px 20px rgba(255, 111, 0, 0.3) !important;
+}
+
+[data-theme='dark'] .btn-save-soap:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%) !important;
+    box-shadow: 0 12px 24px rgba(255, 111, 0, 0.4) !important;
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: translateY(-2px);
+}

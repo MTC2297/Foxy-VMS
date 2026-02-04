@@ -1,0 +1,682 @@
+.appointments-container {
+    animation: fadeIn 0.5s ease;
+    will-change: transform, opacity;
+}
+
+.appointments-container.animation-complete {
+    will-change: auto;
+}
+
+/* Controles de paginación */
+.pagination-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+}
+
+.pagination-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0.5rem;
+    border: 1px solid var(--glass-border);
+    background: var(--white);
+    color: var(--text-color);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease;
+    will-change: transform;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+}
+
+.pagination-btn:not(:hover) {
+    will-change: auto;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+}
+
+.pagination-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+[data-theme='dark'] .pagination-btn {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='dark'] .pagination-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%);
+    border-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+    animation: fluidGradientTransition 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+[data-theme='dark'] .pagination-btn.active {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%);
+    border-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+}
+
+.header-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Unified Navigation Container */
+.unified-nav {
+    display: inline-flex;
+    align-items: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 6px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+    gap: 4px;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Navigation Tabs - Same style as sidebar */
+.nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hover - Same as sidebar */
+.nav-tab:hover {
+    background: rgba(44, 110, 145, 0.1);
+    color: var(--primary-color);
+}
+
+[data-theme='dark'] .nav-tab:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--primary-color);
+}
+
+/* Active - Same as sidebar */
+.nav-tab.active {
+    background: var(--primary-color);
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(44, 110, 145, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] .nav-tab {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] .nav-tab.active {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%);
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+    animation: fluidGradientTransition 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+[data-theme='dark'] .nav-tab.active,
+[data-theme='dark'] .nav-tab.active *,
+[data-theme='dark'] .nav-tab.active span,
+[data-theme='dark'] .nav-tab.active i {
+    color: white !important;
+}
+
+[data-theme='dark'] .nav-tab.active i::before {
+    color: white !important;
+}
+
+@keyframes fluidGradientTransition {
+    0% {
+        background: rgba(255, 111, 0, 0.15);
+        color: white;
+    }
+    10% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.4) 0%, rgba(255, 111, 0, 0.2) 100%);
+        color: white;
+    }
+    25% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.7) 0%, rgba(255, 111, 0, 0.3) 100%);
+        color: white;
+    }
+    40% {
+        background: linear-gradient(135deg, rgba(255, 111, 0, 0.9) 0%, rgba(44, 110, 145, 0.2) 100%);
+        color: white;
+    }
+    55% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.5) 100%);
+        color: white;
+    }
+    70% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.75) 100%);
+        color: white;
+    }
+    85% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(44, 110, 145, 0.9) 100%);
+        color: white;
+    }
+    100% {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #2C6E91 100%);
+        color: white;
+    }
+}
+
+[data-theme='dark'] .nav-tab:hover {
+    background: rgba(255, 111, 0, 0.15);
+    color: var(--secondary-color);
+}
+
+.nav-tab i {
+    font-size: 1.1em;
+    transition: transform 0.2s ease;
+}
+
+.nav-tab:hover i {
+    transform: scale(1.1);
+}
+
+/* Divider */
+.nav-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border-color);
+    margin: 0 8px;
+}
+
+.dark .nav-divider {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* Primary Action Button (Nueva Cita) */
+/* LIGHT MODE: Blue */
+.nav-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    background: var(--primary-color);
+    /* AZUL por defecto */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(44, 110, 145, 0.3);
+    /* Sombra Azul */
+    margin-left: 4px;
+}
+
+.nav-action-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 20px rgba(44, 110, 145, 0.4);
+}
+
+/* DARK MODE: Orange Override */
+[data-theme='dark'] .nav-action-btn {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #e65100 100%);
+    box-shadow: 0 4px 14px rgba(255, 111, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme='dark'] .nav-action-btn:hover {
+    background: linear-gradient(135deg, #2C6E91 0%, var(--secondary-color) 100%);
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+    animation: fluidGradientTransitionReverse 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: translateY(-1px);
+    filter: none;
+}
+
+@keyframes fluidGradientTransitionReverse {
+    0% {
+        background: rgba(44, 110, 145, 0.15);
+    }
+    8% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.3) 0%, rgba(44, 110, 145, 0.15) 100%);
+    }
+    16% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.5) 0%, rgba(44, 110, 145, 0.25) 100%);
+    }
+    24% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.65) 0%, rgba(44, 110, 145, 0.35) 100%);
+    }
+    32% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.8) 0%, rgba(44, 110, 145, 0.45) 100%);
+    }
+    40% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.9) 0%, rgba(255, 111, 0, 0.15) 100%);
+    }
+    48% {
+        background: linear-gradient(135deg, rgba(44, 110, 145, 0.95) 0%, rgba(255, 111, 0, 0.3) 100%);
+    }
+    56% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.45) 100%);
+    }
+    64% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.6) 100%);
+    }
+    72% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.75) 100%);
+    }
+    80% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.85) 100%);
+    }
+    88% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.92) 100%);
+    }
+    96% {
+        background: linear-gradient(135deg, #2C6E91 0%, rgba(255, 111, 0, 0.96) 100%);
+    }
+    100% {
+        background: linear-gradient(135deg, #2C6E91 0%, var(--secondary-color) 100%);
+    }
+}
+
+.nav-action-btn i {
+    font-size: 1.1em;
+}
+
+/* Calendar Styles */
+.calendar-view {
+    padding: 2rem;
+    background: var(--white);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.cal-nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.cal-nav button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    color: var(--text-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--border-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.day-name {
+    background: var(--bg-color);
+    padding: 1rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.calendar-day {
+    background: var(--white);
+    color: var(--text-color);
+    min-height: 100px;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.calendar-day:hover {
+    background: rgba(44, 110, 145, 0.05);
+}
+
+.calendar-day.has-appointments {
+    background: rgba(255, 111, 0, 0.05);
+    /* Fondo naranja muy sutil */
+    border: 1px solid rgba(255, 111, 0, 0.1);
+}
+
+.calendar-day.empty {
+    background: var(--bg-color);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.day-number {
+    font-weight: 600;
+    opacity: 0.5;
+}
+
+.has-appointments .day-number {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.apt-indicators {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dot.confirmed {
+    background: var(--secondary-color);
+    /* Naranja Foxy */
+    box-shadow: 0 0 10px rgba(255, 111, 0, 0.5);
+}
+
+.dot.pending {
+    background: var(--secondary-color);
+}
+
+/* List View Styles */
+.appointments-table {
+    width: 100%;
+    border-collapse: collapse;
+    /* allow custom dropdown popovers to render outside cells */
+    overflow: visible;
+    margin-top: 1rem;
+}
+
+.appointments-table th,
+.appointments-table td {
+    padding: 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+    overflow: visible;
+}
+
+.appointments-table th {
+    background: rgba(44, 110, 145, 0.05);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.appointments-table tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.action-link {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.status-badge.confirmada {
+    background: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+}
+
+.status-badge.completada {
+    background: rgba(44, 110, 145, 0.1);
+    color: var(--primary-color);
+}
+
+.status-badge.cancelada {
+    background: rgba(255, 68, 68, 0.1);
+    color: #ff4444;
+}
+
+.status-badge.pendiente {
+    background: rgba(255, 111, 0, 0.1);
+    color: var(--secondary-color);
+}
+
+/* Actions in table */
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: visible;
+}
+
+.status-select {
+    /* inherit global select styles, but compact */
+    padding: 0.45rem 2rem 0.45rem 0.75rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+.icon-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.4rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn.delete {
+    color: #ff4444;
+}
+
+.icon-btn.edit {
+    color: var(--primary-color) !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.icon-btn.edit:hover {
+    background: transparent !important;
+    border: none !important;
+    color: var(--primary-color) !important;
+    opacity: 0.8;
+}
+
+.icon-btn:hover {
+    background: var(--bg-color);
+}
+
+.icon-btn.delete:hover {
+    background: rgba(255, 68, 68, 0.1);
+    border-color: #ff4444;
+    color: #ff4444;
+    /* mantener el ícono rojo (stroke: currentColor) */
+}
+
+/* Highlight animation for navigated appointments */
+@keyframes highlightPulse {
+
+    0%,
+    100% {
+        background: rgba(255, 111, 0, 0.3);
+        transform: scale(1);
+    }
+
+    50% {
+        background: rgba(255, 111, 0, 0.5);
+        transform: scale(1.01);
+    }
+}
+
+.highlight-appointment {
+    animation: highlightPulse 1s ease-in-out 2;
+    transition: all 0.3s ease;
+}
+
+/* Vista de cards para móvil */
+.appointments-cards {
+    display: none;
+}
+
+.appointment-card {
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-radius: var(--border-radius);
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.appointment-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] .appointment-card {
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.appointment-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.appointment-card-title h3 {
+    margin: 0 0 0.25rem;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.appointment-owner {
+    color: var(--text-color);
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+.appointment-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.appointment-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.7;
+    font-size: 0.9rem;
+    min-width: 100px;
+}
+
+.info-value {
+    color: var(--text-color);
+    font-size: 0.9rem;
+    text-align: right;
+    flex: 1;
+}
+
+.appointment-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* Responsive: convertir tabla a cards en móvil */
+@media (max-width: 768px) {
+    /* Ocultar tabla en móvil */
+    .desktop-table {
+        display: none !important;
+    }
+
+    /* Mostrar cards en móvil */
+    .mobile-cards {
+        display: block !important;
+    }
+
+    .appointment-card {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .appointment-info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .info-label {
+        min-width: auto;
+        font-size: 0.85rem;
+    }
+
+    .info-value {
+        text-align: left;
+        font-size: 0.9rem;
+    }
+
+    .appointment-card-actions {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
